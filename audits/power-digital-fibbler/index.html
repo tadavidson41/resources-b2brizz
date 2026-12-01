@@ -646,7 +646,7 @@ function render(){
  const open=created.filter(isOpen), lost=created.filter(isLost);
  let spend=0;const sm={};ms.forEach(m=>{sm[m]=0;(D.cpm[m]||[]).forEach(c=>{if(!dppSpend(c))return;spend+=c.s;sm[m]+=c.s})});
  document.getElementById('k-spend').textContent=eur(spend);
- document.getElementById('k-spend-n').textContent=(S.ind==='all'?'LinkedIn spend, all campaigns, ':'LinkedIn spend, '+IND[S.ind]+' campaigns, ')++ml(ms[0])+(ms.length>1?' to '+ml(ms[ms.length-1]):'');
+ document.getElementById('k-spend-n').textContent=(S.ind==='all'?'LinkedIn spend, all campaigns, ':'LinkedIn spend, '+IND[S.ind]+' campaigns, ')+ml(ms[0])+(ms.length>1?' to '+ml(ms[ms.length-1]):'');
  document.getElementById('k-deals').textContent=n0(FP.length);
  document.getElementById('k-deals-n').textContent=open.length+' open + '+won.length+' won + '+lost.length+' lost or disqualified in period';
  document.getElementById('k-created').textContent=money(created.reduce((a,d)=>a+d.amt,0));
