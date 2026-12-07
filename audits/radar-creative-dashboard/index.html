@@ -201,8 +201,6 @@ function marks(rows,tot){const el=rows.filter(r=>tot.s>0&&r.t.s>=0.05*tot.s);con
 function mk(mm,k,r,s){const m=mm[k];if(!m)return s;if(m.best===r)return `<span class="bg">${s}</span>`;if(m.worst===r)return `<span class="br">${s}</span>`;return s}
 const MC={spend:'#1F5BFF',impr:'#000257',clicks:'#3D7BD9',ctr:'#B05A1E',lp:'#1f7a35',cplp:'#8a1f5c'};
 const MLAB={spend:'Rolling Spend',impr:'Rolling Impressions',clicks:'Rolling Clicks',ctr:'Rolling CTR',lp:'Rolling LP clicks',cplp:'Rolling Cost/LP'};
-let DM='spend';
-function setDM(k){DM=k;render()}
 function chartRange(){const end=D.meta.through;let start;if(P==='l6m')start=D.periods.l6m.start;else if(P==='gam')start=D.periods.gam.start;else{const d=new Date(end+'T12:00:00');d.setDate(d.getDate()-59);start=d.toISOString().slice(0,10)}return [start,end]}
 function rollSeries(){const [a,b]=chartRange();const rows=D.daily[SG]||D.daily.all;const out=[];rows.forEach((r,i)=>{if(r[0]<a||r[0]>b)return;let s=0,im=0,c=0,l=0;for(let j=Math.max(0,i-6);j<=i;j++){s+=rows[j][1];im+=rows[j][2];c+=rows[j][3];l+=rows[j][4]}out.push({d:r[0],spend:s,impr:im,clicks:c,lp:l,ctr:im>0?c/im:null,cplp:l>0?s/l:null})});return out}
 const nice=v=>{if(!(v>0))return 1;const e=Math.pow(10,Math.floor(Math.log10(v)));const f=v/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e};
@@ -212,27 +210,58 @@ function CDIM(h){return MOB()?{W:420,H:Math.round((h||240)*1.25),L:52,R:10,fs:13
 const segMarks=d=>(D.marks[d]||[]).filter(z=>SG==='all'||z.seg===SG);
 const gevOn=()=>SG==='gaming'&&Array.isArray(D.gev)&&D.gev.length>0;
 function gevIn(dd){if(!gevOn())return [];const idx={};dd.forEach((r,i)=>idx[r.d]=i);return D.gev.map((e,n)=>({e,n:n+1,i:idx[e.d]})).filter(z=>z.i!=null)}
-function lineSvg(dd,k,opts){opts=opts||{};const C=CDIM(opts.H);const GV=opts.gev?gevIn(dd):[];const W=C.W,H=C.H,L=C.L,R=C.R,T=GV.length?(MOB()?44:40):14,Bm=26,FS=C.fs;const vals=dd.map(r=>r[k]).filter(v=>v!=null);const mx=nice(Math.max(...vals,0)*1.08)||1;const n=dd.length;const x=i=>L+(n<=1?0:(W-L-R)*i/(n-1));const y=v=>T+(H-T-Bm)*(1-v/mx);
+const MK_ALL=['spend','impr','clicks','ctr','lp','cplp'];
+let DMS=['spend'];
+function setDM(k){if(k==='all'){DMS=MK_ALL.slice()}else if(DMS.includes(k)){if(DMS.length>1)DMS=DMS.filter(x=>x!==k)}else{DMS=DMS.concat([k])}render()}
+const selMetrics=()=>MK_ALL.filter(k=>DMS.includes(k));
+function firstBase(dd,k){for(let i=0;i<dd.length;i++){const v=dd[i][k];if(v!=null&&v>0)return v}return null}
+function badgeSvg(GV,H,Bm){let gv='';let lastX=-99,row=0;GV.forEach(z=>{const xx=z.x;row=(xx-lastX<(MOB()?26:20))?1-row:0;lastX=xx;const cy=18+row*22;const tt=esc(sd(z.e.d)+': '+z.e.l);gv+=`<g><line x1="${xx}" x2="${xx}" y1="${cy}" y2="${H-Bm}" stroke="#000257" stroke-width="1.2" opacity=".5"/><circle cx="${xx}" cy="${cy}" r="9" fill="#000257"/><text x="${xx}" y="${cy+3.8}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">${z.n}</text><title>${tt}</title></g>`});return gv}
+function segLines(dl,opts,x,T,H,Bm){let mks='';if(opts.marks){dl.forEach((d,i)=>{const m=segMarks(d);if(m.length)mks+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-Bm}" stroke="${m.some(z=>z.a==='launched')?'#1f7a35':'#b8261b'}" stroke-dasharray="3 3" opacity=".55"/>`})}return mks}
+function pathOf(dd,x,y,val){let path='';let pen=false;dd.forEach((r,i)=>{const v=val(r);if(v==null){pen=false;return}path+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)+' ';pen=true});return path}
+function dayIndex(dd,svgW,clientX,rect){const C=CDIM();const L=C.L,R=C.R;const fx=(clientX-rect.left)/rect.width*svgW;const n=dd.length;let i=Math.round((fx-L)/((svgW-L-R)/(Math.max(1,n-1))));return Math.max(0,Math.min(n-1,i))}
+const TL=k=>MC[k]||'#1F5BFF';
+// Single metric: real units on the left axis.
+function lineSvg(dd,k,opts){opts=opts||{};const C=CDIM(opts.H);const GV=opts.gev?gevIn(dd):[];const W=C.W,H=C.H,L=C.L,R=C.R,T=GV.length?(MOB()?58:52):14,Bm=26,FS=C.fs;const vals=dd.map(r=>r[k]).filter(v=>v!=null);const mx=nice(Math.max(...vals,0)*1.08)||1;const n=dd.length;const x=i=>L+(n<=1?0:(W-L-R)*i/(n-1));const y=v=>T+(H-T-Bm)*(1-v/mx);
  let g='';for(let j=0;j<=4;j++){const v=mx*j/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L-8}" y="${y(v)+4}" font-size="${FS}" fill="#555" text-anchor="end">${yfmt(k,v)}</text>`}
  const step=Math.max(1,Math.ceil(n/C.nt));for(let i=0;i<n;i+=step)g+=`<text x="${x(i)}" y="${H-8}" font-size="${FS}" fill="#555" text-anchor="middle">${sd(dd[i].d)}</text>`;
- let mks='';if(opts.marks){dd.forEach((r,i)=>{const m=segMarks(r.d);if(m.length)mks+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-Bm}" stroke="${m.some(z=>z.a==='launched')?'#1f7a35':'#b8261b'}" stroke-dasharray="3 3" opacity=".55"/>`})}
- let gv='';{let lastX=-99,row=0;GV.forEach(z=>{const xx=x(z.i);row=(xx-lastX<(MOB()?26:20))?1-row:0;lastX=xx;const cy=18+row*22;const tt=esc(sd(z.e.d)+': '+z.e.l);gv+=`<g><line x1="${xx}" x2="${xx}" y1="${cy}" y2="${H-Bm}" stroke="#000257" stroke-width="1.2" opacity=".5"/><circle cx="${xx}" cy="${cy}" r="9" fill="#000257"/><text x="${xx}" y="${cy+3.8}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">${z.n}</text><title>${tt}</title></g>`})}
- let path='';let pen=false;dd.forEach((r,i)=>{const v=r[k];if(v==null){pen=false;return}path+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)+' ';pen=true});
- const dots=n<=100?dd.map((r,i)=>r[k]==null?'':`<circle cx="${x(i)}" cy="${y(r[k])}" r="2.3" fill="${MC[k]||'#1F5BFF'}"/>`).join(''):'';
+ const mks=segLines(dd.map(r=>r.d),opts,x,T,H,Bm);
+ const gv=badgeSvg(GV.map(z=>({...z,x:x(z.i)})),H,Bm);
+ const path=pathOf(dd,x,y,r=>r[k]);
+ const dots=n<=100?dd.map((r,i)=>r[k]==null?'':`<circle cx="${x(i)}" cy="${y(r[k])}" r="2.3" fill="${TL(k)}"/>`).join(''):'';
  const id=opts.id||'c';
- return `<svg viewBox="0 0 ${W} ${H}" onmousemove="chMove(event,'${id}','${k}')" onmouseleave="chLeave('${id}')">${g}${mks}${gv}<path d="${path}" fill="none" stroke="${MC[k]||'#1F5BFF'}" stroke-width="2"/>${dots}<line id="${id}-vl" x1="0" x2="0" y1="${T}" y2="${H-Bm}" stroke="#999" opacity="0"/></svg><div class="ttip" id="${id}-tip"></div>`}
+ return `<svg viewBox="0 0 ${W} ${H}" onmousemove="chMove(event,'${id}','${k}')" onmouseleave="chLeave('${id}')">${g}${mks}${gv}<path d="${path}" fill="none" stroke="${TL(k)}" stroke-width="2"/>${dots}<line id="${id}-vl" x1="0" x2="0" y1="${T}" y2="${H-Bm}" stroke="#999" opacity="0"/></svg><div class="ttip" id="${id}-tip"></div>`}
+// Two or more metrics: one chart, each metric indexed to 100 at its first value in the window (Power Digital pattern).
+function idxSvg(dd,keys,opts){opts=opts||{};const C=CDIM(opts.H);const GV=opts.gev?gevIn(dd):[];const W=C.W,H=C.H,L=C.L,R=C.R,T=GV.length?(MOB()?58:52):22,Bm=26,FS=C.fs;const n=dd.length;const x=i=>L+(n<=1?0:(W-L-R)*i/(n-1));
+ const base={};keys.forEach(k=>base[k]=firstBase(dd,k));const idx=(r,k)=>r[k]==null||!base[k]?null:100*r[k]/base[k];
+ const ys=dd.flatMap(r=>keys.map(k=>idx(r,k)).filter(v=>v!=null));let lo=ys.length?Math.min(...ys):80,hi=ys.length?Math.max(...ys):120;lo=Math.min(lo,100);hi=Math.max(hi,100);const pad=(hi-lo)*0.1||10;const step0=nice((hi-lo+2*pad)/4)||1;const y0=Math.max(0,Math.floor((lo-pad)/step0)*step0),y1=Math.ceil((hi+pad)/step0)*step0;
+ const y=v=>T+(H-T-Bm)*(1-(v-y0)/((y1-y0)||1));
+ let g='';const ticks=Math.max(1,Math.round((y1-y0)/step0));for(let j=0;j<=ticks;j++){const v=y0+step0*j;if(v>y1+1e-9)break;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#eee"/><text x="${L-8}" y="${y(v)+4}" font-size="${FS}" fill="#555" text-anchor="end">${Math.round(v)}</text>`}
+ if(y0<100&&100<y1)g+=`<line x1="${L}" x2="${W-R}" y1="${y(100)}" y2="${y(100)}" stroke="#BDBDBD" stroke-dasharray="3 4"/>`;
+ g+=`<text x="${L}" y="${T-6}" font-size="10" fill="#8a8a9a" text-anchor="start">Index (100 = first day in window)</text>`;
+ const step=Math.max(1,Math.ceil(n/C.nt));for(let i=0;i<n;i+=step)g+=`<text x="${x(i)}" y="${H-8}" font-size="${FS}" fill="#555" text-anchor="middle">${sd(dd[i].d)}</text>`;
+ const mks=segLines(dd.map(r=>r.d),opts,x,T,H,Bm);
+ const gv=badgeSvg(GV.map(z=>({...z,x:x(z.i)})),H,Bm);
+ const body=keys.map(k=>`<path d="${pathOf(dd,x,y,r=>idx(r,k))}" fill="none" stroke="${TL(k)}" stroke-width="2"/>`).join('');
+ const id=opts.id||'c';
+ return `<svg viewBox="0 0 ${W} ${H}" onmousemove="chMove(event,'${id}','IDX')" onmouseleave="chLeave('${id}')">${g}${mks}${gv}${body}<line id="${id}-vl" x1="0" x2="0" y1="${T}" y2="${H-Bm}" stroke="#999" opacity="0"/></svg><div class="ttip" id="${id}-tip"></div>`}
 const CHD={};
 function chMove(ev,id,k){const dd=CHD[id];if(!dd)return;const svg=ev.currentTarget;const r=svg.getBoundingClientRect();const C=CDIM();const W=C.W,L=C.L,R=C.R;const fx=(ev.clientX-r.left)/r.width*W;const n=dd.length;let i=Math.round((fx-L)/((W-L-R)/(Math.max(1,n-1))));i=Math.max(0,Math.min(n-1,i));const row=dd[i];const xx=L+(n<=1?0:(W-L-R)*i/(n-1));const vl=document.getElementById(id+'-vl');vl.setAttribute('x1',xx);vl.setAttribute('x2',xx);vl.setAttribute('opacity','.6');
- const tip=document.getElementById(id+'-tip');let h=`<b>${fmtD(row.d)}</b><br>${MLAB[k]||'7-day rolling CTR'}: ${row[k]==null?'-':yfmt(k,row[k])}`;const ge=(id==='c'&&gevOn())?D.gev.map((e,n)=>({e,n:n+1})).filter(z=>z.e.d===row.d):[];if(ge.length)ge.forEach(z=>{h+=`<div style="margin-top:6px;padding-top:5px;border-top:1px solid #ddd"><b>#${z.n} ${esc(z.e.l)}</b>${z.e.items.map(s=>`<div style="margin-top:3px;font-size:11.5px">${esc(s)}</div>`).join('')}</div>`});const m=id==='c'?segMarks(row.d):[];if(m.length){const la=m.filter(z=>z.a==='launched'),st=m.filter(z=>z.a==='stopped');if(la.length)h+=`<br><span style="color:#1f7a35">First delivery:</span> ${la.map(z=>esc(z.n)).join(', ')}`;if(st.length)h+=`<br><span style="color:#b8261b">Last delivery:</span> ${st.map(z=>esc(z.n)).join(', ')}`}
+ const tip=document.getElementById(id+'-tip');const multi=k==='IDX';const keys=multi?selMetrics():[k];
+ let h=`<b>${fmtD(row.d)}</b>`+keys.map(kk=>`<div style="margin-top:3px;display:flex;align-items:center;gap:6px;white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${TL(kk)}"></i><span>${MLAB[kk]||'7-day rolling CTR'}:</span> <b>${row[kk]==null?'-':yfmt(kk,row[kk])}</b></div>`).join('');
+ const ge=(id==='c'&&gevOn())?D.gev.map((e,n)=>({e,n:n+1})).filter(z=>z.e.d===row.d):[];if(ge.length)ge.forEach(z=>{h+=`<div style="margin-top:6px;padding-top:5px;border-top:1px solid #ddd"><b>#${z.n} ${esc(z.e.l)}</b>${z.e.items.map(s=>`<div style="margin-top:3px;font-size:11.5px">${esc(s)}</div>`).join('')}</div>`});const m=id==='c'?segMarks(row.d):[];if(m.length){const la=m.filter(z=>z.a==='launched'),st=m.filter(z=>z.a==='stopped');if(la.length)h+=`<br><span style="color:#1f7a35">First delivery:</span> ${la.map(z=>esc(z.n)).join(', ')}`;if(st.length)h+=`<br><span style="color:#b8261b">Last delivery:</span> ${st.map(z=>esc(z.n)).join(', ')}`}
  tip.innerHTML=h;tip.style.display='block';tip.style.left='0px';tip.style.top='0px';
  const box=tip.parentElement, tw=tip.offsetWidth, th=tip.offsetHeight, cw=box.clientWidth, ch=box.clientHeight;
  const px=(xx/W)*r.width; let left=px+14; if(left+tw>cw-8) left=Math.max(8,px-tw-14); if(left<8) left=8;
  let top=56; if(top+th>ch-8) top=Math.max(8, ch-th-8); tip.style.left=left+'px'; tip.style.top=top+'px'}
 function chLeave(id){const t=document.getElementById(id+'-tip');if(t)t.style.display='none';const vl=document.getElementById(id+'-vl');if(vl)vl.setAttribute('opacity','0')}
 function gevLegend(dd){const g=gevIn(dd);if(!g.length)return '';return `<div class="gevl"><div class="gevh"><span class="gevb">#</span>Gaming events (numbered flags on the chart; hover a flag or its day for details)</div><ul>${g.map(z=>`<li><span class="gevb">${z.n}</span><b>${sd(z.e.d)}</b> ${esc(z.e.l)}</li>`).join('')}</ul></div>`}
-function dailyChart(){const dd=rollSeries();CHD.c=dd;const [a,b]=chartRange();const ks=['spend','impr','clicks','ctr','lp','cplp'];
- const pl=ks.map(k=>`<button class="${k==DM?'on':''}" onclick="setDM('${k}')">${MLAB[k]}</button>`).join('');
- return `<div class="daily"><div class="ch"><div><h3>Daily performance</h3><div class="desc">${fmtD(a)} to ${fmtD(b)}. ${esc(SEGL[SG])}, 7-day rolling window. Last 6 months and Since Sep 2 extend the chart; the other periods show the last 60 days.</div></div><div class="seg sm">${pl}</div></div><div class="chart">${lineSvg(dd,DM,{marks:true,id:'c',gev:true})}</div><div class="legend"><span><i style="background:${MC[DM]}"></i>${MLAB[DM]}</span><span><i style="background:#1f7a35"></i>Ad set first delivery</span><span><i style="background:#b8261b"></i>Ad set last delivery</span><span>Hover the chart for the day's value and what changed.</span></div>${gevLegend(dd)}</div>`}
+function dailyChart(){const dd=rollSeries();CHD.c=dd;const [a,b]=chartRange();const sel=selMetrics();const single=sel.length===1;
+ const allOn=sel.length===MK_ALL.length;
+ const pl=MK_ALL.map(k=>`<button class="${sel.includes(k)?'on':''}" onclick="setDM('${k}')">${MLAB[k]}</button>`).join('')+`<button class="${allOn?'on':''}" onclick="setDM('all')">All</button>`;
+ const chart=single?lineSvg(dd,sel[0],{marks:true,id:'c',gev:true}):idxSvg(dd,sel,{marks:true,id:'c',gev:true});
+ const leg=sel.map(k=>`<span><i style="background:${TL(k)}"></i>${MLAB[k]}</span>`).join('');
+ const note=single?'':'<span>Two or more metrics share one chart, each indexed to 100 at its first value in the window; hover for actual values.</span>';
+ return `<div class="daily"><div class="ch"><div><h3>Daily performance</h3><div class="desc">${fmtD(a)} to ${fmtD(b)}. ${esc(SEGL[SG])}, 7-day rolling window. Last 6 months and Since Sep 2 extend the chart; the other periods show the last 60 days. Click one or more metric buttons to plot them together, or All for every metric.</div></div><div class="seg sm" role="group" aria-label="Chart metrics">${pl}</div></div><div class="chart">${chart}</div><div class="legend">${leg}<span><i style="background:#1f7a35"></i>Ad set first delivery</span><span><i style="background:#b8261b"></i>Ad set last delivery</span>${note}<span>Hover the chart for the day's value and what changed.</span></div>${gevLegend(dd)}</div>`}
 function twHint(){document.querySelectorAll('.tw').forEach(el=>{let h=el.previousElementSibling;if(!h||!h.classList.contains('swipe')){h=document.createElement('div');h.className='swipe';h.textContent='Swipe for more columns \u2192';el.parentNode.insertBefore(h,el)}h.classList.toggle('on',el.scrollWidth>el.clientWidth+4);const f=()=>el.classList.toggle('more',el.scrollWidth-el.clientWidth-el.scrollLeft>4);f();if(!el._h){el._h=1;el.addEventListener('scroll',f,{passive:true})}})}
 new MutationObserver(()=>twHint()).observe(document.querySelector('main'),{childList:true,subtree:true});
 let _mob=window.innerWidth<640;window.addEventListener('resize',()=>{const m=window.innerWidth<640;if(m!==_mob){_mob=m;render()}else twHint()});
