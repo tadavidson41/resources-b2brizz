@@ -10,6 +10,19 @@
 [build]
   publish = "."
 
+# Netlify Functions (plain ES modules, no build command). The only function today
+# is pd-approvals-comments, which stores the Power Digital ad approval comments in
+# Netlify Blobs. Dependencies are installed from netlify/functions/package.json.
+[functions]
+  directory = "netlify/functions"
+
+# Function source and installed packages are not site pages. Do not serve them.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/top-6-linkedin-ads-agencies-b2b-saas/*"
   to = "/best-linkedin-ads-agencies-b2b-saas/"
