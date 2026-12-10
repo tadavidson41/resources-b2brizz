@@ -68,7 +68,6 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
 .tg span{display:block;text-align:center;border:1.5px solid var(--bd);border-radius:999px;padding:6px 10px;font-weight:600;font-size:13px;background:#fff}
 .tg input:focus-visible+span{outline:2px solid var(--pu);outline-offset:2px}
 .tg.ok input:checked+span{background:var(--grb);border-color:var(--gr);color:var(--gr)}
-.tg.ch input:checked+span{background:#FDE2E6;border-color:#b3263e;color:#b3263e}
 .fb textarea,.fb input[type=text]{width:100%;font:inherit;font-size:13px;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
 .fb textarea{resize:vertical;min-height:64px}
 .fbr{display:flex;gap:8px;margin-top:8px;align-items:center}
@@ -76,11 +75,20 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
 .sb:disabled{opacity:.6;cursor:default}
 .fbmsg{margin:6px 0 0;color:#b3263e;font-size:12.5px;display:none}
 .fbmsg.show{display:block}
-.fbdone{display:none;margin-top:12px;border:1px solid #bfe6a8;background:#f3ffe9;border-radius:12px;padding:12px 14px}
-.ad.sent .fb{display:none}.ad.sent .fbdone{display:block}
-.fbok{font-weight:700;color:var(--gr);font-size:14px}
-.fbsum{font-size:13px;margin-top:4px;white-space:pre-wrap}
-.again{margin-top:8px;border:0;background:none;color:var(--eb);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+.fbok{display:none;font-weight:700;color:var(--gr);font-size:13px;margin:6px 0 0}
+.fbok.show{display:block}
+.thread{margin-top:12px}
+.tsum{font-weight:700;font-size:13px;color:var(--ink)}
+.tsum.none{font-weight:500;color:var(--mut)}
+.tl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tl li{border:1px solid var(--bd2);border-radius:12px;padding:9px 12px;background:#fff}
+.tl .th{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px}
+.tl .who{font-weight:700}
+.tl .when{color:var(--mut)}
+.tl .dp{display:inline-block;border-radius:999px;padding:1px 9px;font-weight:700;font-size:12px}
+.tl .dp.ap{background:var(--grb);color:var(--gr)}.tl .dp.nc{background:var(--amb);color:var(--am)}
+.tl .tx{margin-top:4px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.tg.ch input:checked+span{background:var(--amb);border-color:#d99a1a;color:var(--am)}
 .ft{color:var(--mut);font-size:12.5px;padding:8px 0 40px}
 @media print{.jump,details{display:none}section.block{break-inside:avoid}body{background:#fff}}
 </style></head><body>
@@ -104,11 +112,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="2027BP_Last-Years-Plan-Wont-Hit-Next-Years-Goals_ALL_V1S1C109H97" data-cid="1717985816">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="2027BP_Last-Years-Plan-Wont-Hit-Next-Years-Goals_ALL_V1S1C109H97">
-   <input type="hidden" name="creative_id" value="1717985816">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1717985816"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="2027BP_Last-Years-Plan-Wont-Hit-Next-Years-Goals_ALL_V1S1C109H97" data-cid="1717985816" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -116,9 +122,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div><div class="ad">
  <div class="vtag">V2</div>
@@ -137,11 +142,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="2027BP_Last-Years-Plan-Wont-Hit-Next-Years-Goals_ALL_V2S1C109H97" data-cid="1717975616">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="2027BP_Last-Years-Plan-Wont-Hit-Next-Years-Goals_ALL_V2S1C109H97">
-   <input type="hidden" name="creative_id" value="1717975616">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1717975616"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="2027BP_Last-Years-Plan-Wont-Hit-Next-Years-Goals_ALL_V2S1C109H97" data-cid="1717975616" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -149,9 +152,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div></div></section><section class="block" id="c2"><div class="sh"><span class="num">2</span><h2>More budget. Same old plan</h2><span class="sc">2027 planning</span></div><div class="pair"><div class="ad">
  <div class="vtag">V1</div>
@@ -170,11 +172,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="2027BP_More-Budget-Same-Old-Plan_ALL_V1S1C109H97" data-cid="1718073496">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="2027BP_More-Budget-Same-Old-Plan_ALL_V1S1C109H97">
-   <input type="hidden" name="creative_id" value="1718073496">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1718073496"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="2027BP_More-Budget-Same-Old-Plan_ALL_V1S1C109H97" data-cid="1718073496" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -182,9 +182,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div><div class="ad">
  <div class="vtag">V2</div>
@@ -203,11 +202,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="2027BP_More-Budget-Same-Old-Plan_ALL_V2S1C109H97" data-cid="1718121486">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="2027BP_More-Budget-Same-Old-Plan_ALL_V2S1C109H97">
-   <input type="hidden" name="creative_id" value="1718121486">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1718121486"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="2027BP_More-Budget-Same-Old-Plan_ALL_V2S1C109H97" data-cid="1718121486" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -215,9 +212,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div></div></section><section class="block" id="c3"><div class="sh"><span class="num">3</span><h2>Walk into your CFO&#x27;s office with full confidence</h2><span class="sc">2027 planning</span></div><div class="pair"><div class="ad">
  <div class="vtag">V1</div>
@@ -236,11 +232,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="2027BP_Walk-Into-Your-CFOs-Office-With-Full-Confidence_ALL_V1S1C110H97" data-cid="1718150276">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="2027BP_Walk-Into-Your-CFOs-Office-With-Full-Confidence_ALL_V1S1C110H97">
-   <input type="hidden" name="creative_id" value="1718150276">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1718150276"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="2027BP_Walk-Into-Your-CFOs-Office-With-Full-Confidence_ALL_V1S1C110H97" data-cid="1718150276" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -248,9 +242,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div><div class="ad">
  <div class="vtag">V2</div>
@@ -269,11 +262,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="2027BP_Walk-Into-Your-CFOs-Office-With-Full-Confidence_ALL_V2S1C110H97" data-cid="1718111556">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="2027BP_Walk-Into-Your-CFOs-Office-With-Full-Confidence_ALL_V2S1C110H97">
-   <input type="hidden" name="creative_id" value="1718111556">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1718111556"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="2027BP_Walk-Into-Your-CFOs-Office-With-Full-Confidence_ALL_V2S1C110H97" data-cid="1718111556" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -281,9 +272,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div></div></section><section class="block" id="c4"><div class="sh"><span class="num">4</span><h2>Will your 2027 plan survive the CFO?</h2><span class="sc">2027 planning</span></div><div class="pair"><div class="ad">
  <div class="vtag">V1</div>
@@ -302,11 +292,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="2027BP_Will-Your-2027-Plan-Survive-The-CFO_ALL_V1S1C110H97" data-cid="1717919706">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="2027BP_Will-Your-2027-Plan-Survive-The-CFO_ALL_V1S1C110H97">
-   <input type="hidden" name="creative_id" value="1717919706">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1717919706"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="2027BP_Will-Your-2027-Plan-Survive-The-CFO_ALL_V1S1C110H97" data-cid="1717919706" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -314,9 +302,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div><div class="ad">
  <div class="vtag">V2</div>
@@ -335,11 +322,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="2027BP_Will-Your-2027-Plan-Survive-The-CFO_ALL_V2S1C110H97" data-cid="1717956286">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="2027BP_Will-Your-2027-Plan-Survive-The-CFO_ALL_V2S1C110H97">
-   <input type="hidden" name="creative_id" value="1717956286">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1717956286"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="2027BP_Will-Your-2027-Plan-Survive-The-CFO_ALL_V2S1C110H97" data-cid="1717956286" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -347,9 +332,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div></div></section><section class="block" id="c5"><div class="sh"><span class="num">5</span><h2>Great ROAS. But is it real?</h2><span class="sc">Measurement</span></div><div class="pair"><div class="ad">
  <div class="vtag">V1</div>
@@ -368,11 +352,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="MEAS_Great-ROAS-But-Is-It-Real_ALL_V1S1C111H97" data-cid="1718034386">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="MEAS_Great-ROAS-But-Is-It-Real_ALL_V1S1C111H97">
-   <input type="hidden" name="creative_id" value="1718034386">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1718034386"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="MEAS_Great-ROAS-But-Is-It-Real_ALL_V1S1C111H97" data-cid="1718034386" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -380,9 +362,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div><div class="ad">
  <div class="vtag">V2</div>
@@ -401,11 +382,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="MEAS_Great-ROAS-But-Is-It-Real_ALL_V2S1C111H97" data-cid="1717939256">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="MEAS_Great-ROAS-But-Is-It-Real_ALL_V2S1C111H97">
-   <input type="hidden" name="creative_id" value="1717939256">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1717939256"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="MEAS_Great-ROAS-But-Is-It-Real_ALL_V2S1C111H97" data-cid="1717939256" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -413,9 +392,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div></div></section><section class="block" id="c6"><div class="sh"><span class="num">6</span><h2>Look past what the ad platforms tell you</h2><span class="sc">Measurement</span></div><div class="pair"><div class="ad">
  <div class="vtag">V1</div>
@@ -434,11 +412,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="MEAS_Look-Past-What-The-Ad-Platforms-Tell-You_ALL_V1S1C112H97" data-cid="1718014876">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="MEAS_Look-Past-What-The-Ad-Platforms-Tell-You_ALL_V1S1C112H97">
-   <input type="hidden" name="creative_id" value="1718014876">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1718014876"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="MEAS_Look-Past-What-The-Ad-Platforms-Tell-You_ALL_V1S1C112H97" data-cid="1718014876" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -446,9 +422,8 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div><div class="ad">
  <div class="vtag">V2</div>
@@ -467,11 +442,9 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    <tr><td>Call to action</td><td>Learn more</td></tr>
    <tr><td>Landing page</td><td><a href="https://powerdigitalmarketing.com/growthplan-fashion/" target="_blank" rel="noopener">powerdigitalmarketing.com/growthplan-fashion/</a><details><summary>Tracking (UTMs)</summary><code>?utm_campaign=PDM_SPC_FSH&amp;<wbr>utm_source=linkedin&amp;<wbr>utm_medium=paid&amp;<wbr>utm_id=799554386&amp;<wbr>hsa_acc=509859857&amp;<wbr>hsa_cam=799554386&amp;<wbr>hsa_grp=849190116&amp;<wbr>hsa_net=linkedin&amp;<wbr>hsa_ver=3</code></details></td></tr>
   </table>
-  <form class="fb" name="pd-ad-approvals" method="POST" action="/audits/power-ad-approvals/" data-netlify="true" netlify-honeypot="bot-field" data-ad="MEAS_Look-Past-What-The-Ad-Platforms-Tell-You_ALL_V2S1C112H97" data-cid="1718150286">
-   <input type="hidden" name="form-name" value="pd-ad-approvals">
-   <input type="hidden" name="ad_name" value="MEAS_Look-Past-What-The-Ad-Platforms-Tell-You_ALL_V2S1C112H97">
-   <input type="hidden" name="creative_id" value="1718150286">
-   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <div class="thread" data-cid="1718150286"><div class="tsum">Loading comments...</div><ul class="tl"></ul></div>
+  <form class="fb" data-ad="MEAS_Look-Past-What-The-Ad-Platforms-Tell-You_ALL_V2S1C112H97" data-cid="1718150286" novalidate>
+   <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
    <div class="fbh">Your feedback</div>
    <div class="tgl" role="radiogroup" aria-label="Approve or needs changes">
     <label class="tg ok"><input type="radio" name="decision" value="Approve"><span>Approve</span></label>
@@ -479,39 +452,79 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
    </div>
    <textarea name="comment" rows="3" placeholder="Add a comment (optional if you picked one above)"></textarea>
    <div class="fbr"><input type="text" name="reviewer_name" placeholder="Your name (optional)" autocomplete="name"><button type="submit" class="sb">Submit feedback</button></div>
-   <p class="fbmsg" role="alert"></p>
+   <p class="fbmsg" role="alert"></p><p class="fbok" role="status"></p>
   </form>
-  <div class="fbdone" tabindex="-1"><div class="fbok">Your email app should open with this feedback filled in. Hit send there to finish.</div><div class="fbsum"></div><button type="button" class="again">Send another comment on this ad</button></div>
  </div>
 </div></div></section>
 <div class="ft">LinkedIn cuts intro text off around 150 characters on desktop and shows a "more" link. The previews do the same, so click "more" to see the full text. Character counts include spaces and line breaks.</div>
 </main><script>
 (function(){
   var KEY='pd_approvals_reviewer';
-  var TO='tadavidson41@gmail.com';
+  var API='/api/pd-approvals-comments';
+  var byCid={};
+  document.querySelectorAll('.thread').forEach(function(t){ byCid[t.dataset.cid]=t; });
+  var all={};
+  function etTime(iso){
+    try{
+      return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(iso))+' ET';
+    }catch(e){ return iso; }
+  }
+  function render(cid){
+    var box=byCid[cid]; if(!box) return;
+    var list=(all[cid]||[]).slice().sort(function(a,b){ return a.ts<b.ts?-1:a.ts>b.ts?1:0; });
+    var sum=box.querySelector('.tsum'), ul=box.querySelector('.tl');
+    ul.textContent='';
+    if(!list.length){ sum.textContent='No comments yet'; sum.className='tsum none'; return; }
+    var last=list[list.length-1];
+    var ld=last.decision||'comment only';
+    sum.className='tsum';
+    sum.textContent=list.length+(list.length===1?' comment':' comments')+', latest: '+ld;
+    list.forEach(function(c){
+      var li=document.createElement('li');
+      var th=document.createElement('div'); th.className='th';
+      var who=document.createElement('span'); who.className='who'; who.textContent=c.reviewer_name||'Anonymous'; th.appendChild(who);
+      if(c.decision){ var dp=document.createElement('span'); dp.className='dp '+(c.decision==='Approve'?'ap':'nc'); dp.textContent=c.decision; th.appendChild(dp); }
+      var wh=document.createElement('span'); wh.className='when'; wh.textContent=etTime(c.ts); th.appendChild(wh);
+      li.appendChild(th);
+      if(c.comment){ var tx=document.createElement('div'); tx.className='tx'; tx.textContent=c.comment; li.appendChild(tx); }
+      ul.appendChild(li);
+    });
+  }
+  function renderAll(){ Object.keys(byCid).forEach(render); }
+  function load(){
+    return fetch(API,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('load'); return r.json(); }).then(function(d){
+      all={}; (d.comments||[]).forEach(function(c){ (all[c.creative_id]=all[c.creative_id]||[]).push(c); });
+      renderAll();
+    }).catch(function(){
+      Object.keys(byCid).forEach(function(cid){ var s=byCid[cid].querySelector('.tsum'); s.className='tsum none'; s.textContent='Comments could not be loaded. Refresh to try again.'; });
+    });
+  }
+  load();
   document.querySelectorAll('form.fb').forEach(function(f){
-    var ad=f.closest('.ad');
-    function fillName(){ try{ var r=localStorage.getItem(KEY); if(r) f.reviewer_name.value=r; }catch(e){} }
-    fillName();
+    var cid=f.dataset.cid;
+    var msg=f.querySelector('.fbmsg'), ok=f.querySelector('.fbok'), btn=f.querySelector('.sb');
+    try{ var r=localStorage.getItem(KEY); if(r) f.reviewer_name.value=r; }catch(e){}
     f.addEventListener('submit',function(ev){
       ev.preventDefault();
-      var msg=f.querySelector('.fbmsg'); msg.classList.remove('show'); msg.textContent='';
+      msg.classList.remove('show'); msg.textContent=''; ok.classList.remove('show');
       var dec=f.querySelector('input[name=decision]:checked');
       var com=f.comment.value.trim();
       if(!dec && !com){ msg.textContent='Pick Approve or Needs changes, or add a comment.'; msg.classList.add('show'); return; }
       var who=f.reviewer_name.value.trim();
       try{ localStorage.setItem(KEY, who); }catch(e){}
-      var adName=f.dataset.ad, cid=f.dataset.cid;
-      var decision=dec?dec.value:'Comment only';
-      var subject='Ad feedback: '+adName+' ('+decision+')';
-      var lines=['Ad: '+adName,'Creative id: '+cid,'Decision: '+decision,'Comment: '+(com||'(none)'),'From: '+(who||'(no name)')];
-      window.location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
-      var parts=[]; if(dec) parts.push(dec.value); if(com) parts.push(com);
-      ad.querySelector('.fbsum').textContent=parts.join(': ');
-      ad.classList.add('sent');
-    });
-    ad.querySelector('.again').addEventListener('click',function(){
-      ad.classList.remove('sent'); f.reset(); fillName();
+      btn.disabled=true; btn.textContent='Posting...';
+      fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
+        creative_id:cid,
+        decision:dec?(dec.value==='Approve'?'approve':'needs_changes'):'',
+        comment:com, reviewer_name:who, website:f.website.value
+      })}).then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); }).then(function(x){
+        if(!x.ok) throw new Error((x.d&&x.d.error)||'Could not post');
+        if(x.d.comment){ (all[cid]=all[cid]||[]).push(x.d.comment); render(cid); }
+        f.comment.value=''; if(dec) dec.checked=false;
+        ok.textContent='Posted. Thanks.'; ok.classList.add('show');
+      }).catch(function(e){
+        msg.textContent=(e&&e.message&&e.message!=='Failed to fetch')?e.message:'Could not post your comment. Please try again.'; msg.classList.add('show');
+      }).then(function(){ btn.disabled=false; btn.textContent='Submit feedback'; });
     });
   });
 })();
