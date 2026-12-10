@@ -12,9 +12,10 @@
 
 # Netlify Functions (plain ES modules, no build command). The only function today
 # is pd-approvals-comments, which stores the Power Digital ad approval comments in
-# Netlify Blobs. Dependencies are installed from netlify/functions/package.json.
+# Netlify Blobs. Dependencies are installed from the root package.json.
 [functions]
   directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 # Function source and installed packages are not site pages. Do not serve them.
 [[redirects]]
