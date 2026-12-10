@@ -24,8 +24,6 @@ const MAX_COMMENT = 2000;
 const MAX_NAME = 60;
 const MAX_PER_CREATIVE = 200;
 const MAX_BODY_BYTES = 8000;
-// TEMPORARY cleanup path for end-to-end testing. Removed in the next commit.
-const CLEANUP_SHA256 = "2347efa73c013ec23b89bb826540dfdef992a04efc6c6c56d8b380eefa63079c";
 
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), {
@@ -112,17 +110,6 @@ export default async (req) => {
     };
     await store.setJSON(`c/${cid}/${id}`, rec);
     return json({ ok: true, comment: rec }, 201);
-  }
-
-  if (req.method === "DELETE") {
-    const key = req.headers.get("x-cleanup-key") || "";
-    const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key))))
-      .map((b) => b.toString(16).padStart(2, "0")).join("");
-    if (digest !== CLEANUP_SHA256) return json({ error: "Method not allowed" }, 405);
-    const id = new URL(req.url).searchParams.get("key") || "";
-    if (!/^c\/\d+\/[0-9]+-[0-9a-f]{8}$/.test(id)) return json({ error: "Bad key" }, 400);
-    await store.delete(id);
-    return json({ ok: true });
   }
 
   return json({ error: "Method not allowed" }, 405);

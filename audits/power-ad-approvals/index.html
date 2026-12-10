@@ -476,7 +476,7 @@ details code{display:block;font-size:11px;word-break:break-all;background:var(--
     ul.textContent='';
     if(!list.length){ sum.textContent='No comments yet'; sum.className='tsum none'; return; }
     var last=list[list.length-1];
-    var ld=last.decision||'comment only';
+    var ld=last.decision==='Approve'?'Approved':(last.decision||'comment only');
     sum.className='tsum';
     sum.textContent=list.length+(list.length===1?' comment':' comments')+', latest: '+ld;
     list.forEach(function(c){
