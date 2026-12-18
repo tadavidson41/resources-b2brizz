@@ -612,6 +612,7 @@ function table(){
     const head=`<thead><tr>
       ${th('label','Campaign group','nm')}
       ${th('status','Status','st')}
+      ${th('spend','Spend','n','Spend in the selected period, rounded to whole dollars.')}
       ${th('budget','Daily<br>budget','n','Current daily budget, summed across ad sets in the campaign group at pull time.')}
       ${th('biz','Last biz<br>day spend','n','Spend on '+D.last_biz_day_label+'. LinkedIn reports in UTC days.')}
       ${th('lp','Landing<br>page clicks','n')}
@@ -626,6 +627,7 @@ function table(){
       body+=`<tr>
         <td class="nm" title="${esc(r.name)}"><div class="vlab">${cmName(r.id?cmGroup(r.id):'',esc(r.name))}</div><div class="vdesc">${r.kids.length} ad set${r.kids.length===1?'':'s'}</div></td>
         <td class="st">${statusMix(r.kids)}</td>
+        <td class="n">${usd(m.spend)}</td>
         <td class="n">${usd(r.budget)}</td>
         <td class="n">${usd(r.biz)}</td>
         <td class="n">${num(m.lp)}</td>
