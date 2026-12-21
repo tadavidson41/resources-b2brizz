@@ -29,7 +29,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 .hd-sub{margin-top:4px;font-size:13px;color:var(--mut);max-width:900px}
 .hd-badge{font-size:12px;font-weight:600;color:var(--brand);background:var(--brand-s);border:1px solid var(--brand-t);border-radius:999px;padding:5px 11px;white-space:nowrap}
 main.wrap{padding-top:22px;padding-bottom:48px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.kpi-spend{background:linear-gradient(180deg,#fff,#fdf9f8)}
+.spend-strip{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;padding:8px 12px;border:1px solid var(--brand-t);background:var(--brand-s);border-radius:10px;font-size:13px}
+.spend-lbl{font-weight:700;color:var(--brand);margin-right:2px}
+.spend-pill{color:var(--ink);white-space:nowrap}
+.spend-pill b{font-weight:700;color:var(--ink2);margin-right:3px}
+.spend-sep{color:#c9b6b2}
+.spend-fn{font-size:11px;color:var(--mut);margin-left:auto}
 .kpi{background:var(--card);border:1px solid var(--bd);border-left:3.5px solid var(--brand);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
 .kpi-l{font-size:12px;font-weight:600;color:var(--mut);margin-bottom:6px}
 .kpi-v{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
@@ -113,7 +120,9 @@ details.rsa[open] summary{border-bottom:1px solid var(--bd2)}
 .foot{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
 [hidden]{display:none !important}
 @media (max-width:960px){
-  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpis{grid-template-columns:repeat(6,1fr)}
+  .kpis .kpi{grid-column:span 2}
+  .kpis .kpi:nth-child(4){grid-column:2 / span 2}
   .two{grid-template-columns:1fr;gap:22px}
   .setup-grid{grid-template-columns:1fr}
 }
@@ -137,6 +146,9 @@ details.rsa[open] summary{border-bottom:1px solid var(--bd2)}
   .hd-div{display:none}
   .hd-tt h1{font-size:18px}
   .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpis .kpi,.kpis .kpi:nth-child(4){grid-column:auto}
+  .kpis .kpi:last-child{grid-column:1 / -1}
+  .spend-fn{margin-left:0;flex-basis:100%}
   .kpi-v{font-size:21px}
   .kpi-txt{font-size:16px;white-space:normal}
   .card{padding:16px 14px}
@@ -177,8 +189,9 @@ details.rsa[open] summary{border-bottom:1px solid var(--bd2)}
 <div class="kpis">
   <div class="kpi"><div class="kpi-l">Competitors Audited</div><div class="kpi-v">4</div><div class="kpi-d">Reserv, Strala, ClaimSorted, Elysian</div></div>
   <div class="kpi"><div class="kpi-l">Qualified Competitor Volume</div><div class="kpi-v">3,280<span class="unit">/mo</span></div><div class="kpi-d">15 qualified target terms across 4 competitors</div></div>
-  <div class="kpi"><div class="kpi-l">Bid Range</div><div class="kpi-v">$0.63 - $30.00</div><div class="kpi-d">Top-of-page bid, low to high, across qualified terms</div></div>
-  <div class="kpi"><div class="kpi-l">Recommended Setup</div><div class="kpi-v kpi-txt">Exact + Phrase Match</div><div class="kpi-d">With tight negatives</div></div>
+  <div class="kpi kpi-spend"><div class="kpi-l">Est. Spend: High</div><div class="kpi-v">$1,374<span class="unit">/mo</span></div><div class="kpi-d">Max coverage (3% CTR, mid bid)</div></div>
+  <div class="kpi kpi-spend"><div class="kpi-l">Est. Spend: Medium</div><div class="kpi-v">$1,099<span class="unit">/mo</span></div><div class="kpi-d">20% below max coverage</div></div>
+  <div class="kpi kpi-spend"><div class="kpi-l">Est. Spend: Low</div><div class="kpi-v">$824<span class="unit">/mo</span></div><div class="kpi-d">40% below max coverage</div></div>
 </div>
 <nav class="tabs" aria-label="Filter sections"><button type="button" class="tab on" data-tab="all">All Competitors</button><button type="button" class="tab" data-tab="claimsorted">ClaimSorted</button><button type="button" class="tab" data-tab="reserv">Reserv</button><button type="button" class="tab" data-tab="strala">Strala</button><button type="button" class="tab" data-tab="elysian">Elysian</button><button type="button" class="tab" data-tab="setup">Category Benchmarks &amp; Setup</button></nav>
 <section class="card comp" id="claimsorted" data-group="comp">
@@ -186,6 +199,7 @@ details.rsa[open] summary{border-bottom:1px solid var(--bd2)}
     <div class="col-l">
       <div class="comp-head"><h2>ClaimSorted</h2><span class="badge">Cleanest Brand Match</span></div>
       <p class="take">Both brand spellings are low competition with minimal noise, so this is the cleanest competitor to target.</p>
+      <div class="spend-strip"><span class="spend-lbl">Est. Spend (3% CTR, mid bid):</span><span class="spend-pill"><b>High</b> $328/mo</span><span class="spend-sep">|</span><span class="spend-pill"><b>Med</b> $262/mo</span><span class="spend-sep">|</span><span class="spend-pill"><b>Low</b> $197/mo</span></div>
       <div class="sub-h">Target Keywords <span class="sub-n">2 terms &middot; 590 searches/mo</span></div>
       <div class="tw"><table><thead><tr><th>Keyword</th><th class="num">Monthly Searches</th><th>Competition</th><th class="num">Top-of-Page Bid Range</th></tr></thead><tbody><tr><td class="kw">claimsorted</td><td class="num">480</td><td><span class="cp cp-low">Low</span></td><td class="num">$6.65 - $30.00</td></tr><tr><td class="kw">claim sorted</td><td class="num">110</td><td><span class="cp cp-low">Low</span></td><td class="num">$8.73 - $30.00</td></tr></tbody></table></div>
       <div class="skip"><div class="skip-h"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 11H7v-2h10v2z"/></svg>Skip / Exclude</div><ul class="skip-list"><li><span class="sk-kw">claimsorted careers</span><span class="sk-v">50/mo</span></li><li><span class="sk-kw">claimsorted reviews</span><span class="sk-v">10/mo</span></li></ul><div class="skip-note">Also add the shared negatives: careers, jobs, login.</div></div>
@@ -221,6 +235,7 @@ details.rsa[open] summary{border-bottom:1px solid var(--bd2)}
     <div class="col-l">
       <div class="comp-head"><h2>Reserv</h2><span class="badge">Highest Qualified Volume</span></div>
       <p class="take">Qualified Reserv terms carry the most volume of the four competitors; skip bare &quot;reserv&quot; and exclude careers, jobs and login searches.</p>
+      <div class="spend-strip"><span class="spend-lbl">Est. Spend (3% CTR, mid bid):</span><span class="spend-pill"><b>High</b> $725/mo</span><span class="spend-sep">|</span><span class="spend-pill"><b>Med</b> $580/mo</span><span class="spend-sep">|</span><span class="spend-pill"><b>Low</b> $435/mo</span></div>
       <div class="sub-h">Target Keywords <span class="sub-n">5 terms &middot; 1,530 searches/mo</span></div>
       <div class="tw"><table><thead><tr><th>Keyword</th><th class="num">Monthly Searches</th><th>Competition</th><th class="num">Top-of-Page Bid Range</th></tr></thead><tbody><tr><td class="kw">reserv insurance</td><td class="num">720</td><td><span class="cp cp-low">Low</span></td><td class="num">$4.53 - $30.00</td></tr><tr><td class="kw">reserv claims</td><td class="num">480</td><td><span class="cp cp-low">Low</span></td><td class="num">$6.90 - $19.18</td></tr><tr><td class="kw">reserv tpa</td><td class="num">110</td><td><span class="cp cp-low">Low</span></td><td class="num">$9.05 - $30.00</td></tr><tr><td class="kw">reserv ai</td><td class="num">110</td><td><span class="cp cp-low">Low</span></td><td class="num">$6.87 - $29.19</td></tr><tr><td class="kw">reserv insurance claims</td><td class="num">110</td><td><span class="cp cp-low">Low</span></td><td class="num">$7.06 - $17.14</td></tr></tbody></table></div>
       <div class="skip"><div class="skip-h"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 11H7v-2h10v2z"/></svg>Skip / Exclude</div><ul class="skip-list"><li><span class="sk-kw">reserv</span><span class="sk-v">9,900/mo</span></li><li><span class="sk-kw">reserv careers</span><span class="sk-v">590/mo</span></li><li><span class="sk-kw">reserv jobs</span><span class="sk-v">480/mo</span></li><li><span class="sk-kw">reserv login</span><span class="sk-v">30/mo</span></li><li><span class="sk-kw">reserv reviews</span><span class="sk-v">70/mo</span></li></ul><div class="skip-note">Also add the shared negatives: careers, jobs, login.</div></div>
@@ -256,6 +271,7 @@ details.rsa[open] summary{border-bottom:1px solid var(--bd2)}
     <div class="col-l">
       <div class="comp-head"><h2>Strala</h2><span class="badge">Use Qualifiers</span></div>
       <p class="take">Bid on qualified terms like &quot;strala ai&quot; and &quot;strala insurance&quot; rather than bare &quot;strala&quot;, which is mostly unrelated searches.</p>
+      <div class="spend-strip"><span class="spend-lbl">Est. Spend (3% CTR, mid bid):</span><span class="spend-pill"><b>High</b> $173/mo</span><span class="spend-sep">|</span><span class="spend-pill"><b>Med</b> $138/mo</span><span class="spend-sep">|</span><span class="spend-pill"><b>Low</b> $104/mo</span></div>
       <div class="sub-h">Target Keywords <span class="sub-n">4 terms &middot; 890 searches/mo</span></div>
       <div class="tw"><table><thead><tr><th>Keyword</th><th class="num">Monthly Searches</th><th>Competition</th><th class="num">Top-of-Page Bid Range</th></tr></thead><tbody><tr><td class="kw">strala ai</td><td class="num">590</td><td><span class="cp cp-medium">Medium</span></td><td class="num">$0.96 - $12.00</td></tr><tr><td class="kw">strala insurance</td><td class="num">170</td><td><span class="cp cp-low">Low</span></td><td class="num">$0.70 - $10.99</td></tr><tr><td class="kw">strala claims</td><td class="num">90</td><td><span class="cp cp-medium">Medium</span></td><td class="num">$1.01 - $14.34</td></tr><tr><td class="kw">strala tpa</td><td class="num">40</td><td><span class="cp cp-medium">Medium</span></td><td class="num">$0.63 - $12.00</td></tr></tbody></table></div>
       <div class="skip"><div class="skip-h"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 11H7v-2h10v2z"/></svg>Skip / Exclude</div><ul class="skip-list"><li><span class="sk-kw">strala</span><span class="sk-v">1,900/mo</span></li><li><span class="sk-kw">strala careers</span><span class="sk-v">140/mo</span></li></ul><div class="skip-note">Also add the shared negatives: careers, jobs, login.</div></div>
@@ -291,6 +307,7 @@ details.rsa[open] summary{border-bottom:1px solid var(--bd2)}
     <div class="col-l">
       <div class="comp-head"><h2>Elysian</h2><span class="badge">Strict Qualifiers Only</span></div>
       <p class="take">Use strict qualifiers only: bare &quot;elysian&quot; and the &quot;elysian fields&quot; and &quot;elysian brewing&quot; variants pull in heavy unrelated traffic.</p>
+      <div class="spend-strip"><span class="spend-lbl">Est. Spend (3% CTR, mid bid):</span><span class="spend-pill"><b>High</b> $149/mo</span><span class="spend-sep">|</span><span class="spend-pill"><b>Med</b> $119/mo</span><span class="spend-sep">|</span><span class="spend-pill"><b>Low</b> $89/mo</span><span class="spend-fn">* elysian insurance bid estimated</span></div>
       <div class="sub-h">Target Keywords <span class="sub-n">4 terms &middot; 270 searches/mo</span></div>
       <div class="tw"><table><thead><tr><th>Keyword</th><th class="num">Monthly Searches</th><th>Competition</th><th class="num">Top-of-Page Bid Range</th></tr></thead><tbody><tr><td class="kw">elysian insurance</td><td class="num">110</td><td><span class="cp cp-low">Low</span></td><td class="num"><span class="na">Not available</span></td></tr><tr><td class="kw">elysian ai</td><td class="num">70</td><td><span class="cp cp-low">Low</span></td><td class="num">$8.08 - $30.00</td></tr><tr><td class="kw">elysian claims</td><td class="num">50</td><td><span class="cp cp-medium">Medium</span></td><td class="num">$8.33 - $21.84</td></tr><tr><td class="kw">elysian tpa</td><td class="num">40</td><td><span class="cp cp-low">Low</span></td><td class="num">$12.21 - $30.00</td></tr></tbody></table></div>
       <div class="skip"><div class="skip-h"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 11H7v-2h10v2z"/></svg>Skip / Exclude</div><ul class="skip-list"><li><span class="sk-kw">elysian</span><span class="sk-v">27,100/mo</span></li><li><span class="sk-kw">elysian brewing</span><span class="sk-v">5,400/mo</span></li><li><span class="sk-kw">elysian fields</span><span class="sk-v">27,100/mo</span></li><li><span class="sk-kw">elysian reviews</span><span class="sk-v">50/mo</span></li><li><span class="sk-kw">elysian careers</span><span class="sk-v">30/mo</span></li></ul><div class="skip-note">Also add the shared negatives: careers, jobs, login, brewing, fields.</div></div>
@@ -335,7 +352,7 @@ details.rsa[open] summary{border-bottom:1px solid var(--bd2)}
     <div class="tw"><table><thead><tr><th>Keyword</th><th class="num">Monthly Searches</th><th>Competition</th><th class="num">Top-of-Page Bid Range</th></tr></thead><tbody><tr><td class="kw">claims tpa</td><td class="num">210</td><td><span class="cp cp-low">Low</span></td><td class="num">$8.25 - $21.64</td></tr><tr><td class="kw">mga tpa</td><td class="num">10</td><td><span class="cp cp-low">Low</span></td><td class="num"><span class="na">Not available</span></td></tr><tr><td class="kw">third party administrator</td><td class="num">1,900</td><td><span class="cp cp-low">Low</span></td><td class="num">$4.31 - $30.00</td></tr><tr><td class="kw">insurance tpa</td><td class="num">1,900</td><td><span class="cp cp-low">Low</span></td><td class="num">$4.78 - $18.83</td></tr><tr><td class="kw">claims administrator</td><td class="num">390</td><td><span class="cp cp-low">Low</span></td><td class="num">$3.10 - $8.86</td></tr><tr><td class="kw">mga claims</td><td class="num">20</td><td><span class="cp cp-low">Low</span></td><td class="num"><span class="na">Not available</span></td></tr><tr><td class="kw">ai claims management</td><td class="num">20</td><td><span class="cp cp-low">Low</span></td><td class="num">$14.89 - $42.74</td></tr><tr><td class="kw">ai claims processing</td><td class="num">70</td><td><span class="cp cp-low">Low</span></td><td class="num">$10.07 - $25.31</td></tr><tr><td class="kw">claims tpa companies</td><td class="num">10</td><td><span class="cp cp-medium">Medium</span></td><td class="num"><span class="na">Not available</span></td></tr><tr><td class="kw">third party claims administrator</td><td class="num">90</td><td><span class="cp cp-low">Low</span></td><td class="num">$7.84 - $26.39</td></tr><tr><td class="kw">tpa services</td><td class="num">260</td><td><span class="cp cp-low">Low</span></td><td class="num">$8.72 - $68.96</td></tr><tr><td class="kw">claims ai</td><td class="num">320</td><td><span class="cp cp-medium">Medium</span></td><td class="num">$3.88 - $16.69</td></tr><tr><td class="kw">ai insurance claims</td><td class="num">70</td><td><span class="cp cp-low">Low</span></td><td class="num">$10.53 - $38.80</td></tr><tr><td class="kw">claims audit</td><td class="num">210</td><td><span class="cp cp-low">Low</span></td><td class="num">$2.39 - $25.00</td></tr><tr><td class="kw">insurance tpa companies</td><td class="num">50</td><td><span class="cp cp-low">Low</span></td><td class="num">$4.86 - $20.00</td></tr><tr><td class="kw">third party administrator insurance</td><td class="num">140</td><td><span class="cp cp-low">Low</span></td><td class="num">$4.02 - $20.29</td></tr><tr><td class="kw">tpa</td><td class="num">49,500</td><td><span class="cp cp-low">Low</span></td><td class="num">$0.19 - $1.35</td></tr><tr><td class="kw">ai tpa</td><td class="num">10</td><td><span class="cp cp-medium">Medium</span></td><td class="num">$5.36 - $16.85</td></tr><tr><td class="kw">ai native tpa</td><td class="num">20</td><td><span class="cp cp-medium">Medium</span></td><td class="num">$6.46 - $32.80</td></tr><tr class="nd"><td class="kw">ai claims tpa</td><td class="num">No data</td><td><span class="na">n/a</span></td><td class="num"><span class="na">Not available</span></td></tr><tr class="nd"><td class="kw">tpa for mgas</td><td class="num">No data</td><td><span class="na">n/a</span></td><td class="num"><span class="na">Not available</span></td></tr><tr class="nd"><td class="kw">claims management for mgas</td><td class="num">No data</td><td><span class="na">n/a</span></td><td class="num"><span class="na">Not available</span></td></tr><tr class="nd"><td class="kw">insurance claims tpa</td><td class="num">No data</td><td><span class="na">n/a</span></td><td class="num"><span class="na">Not available</span></td></tr><tr class="nd"><td class="kw">best tpa for insurance</td><td class="num">No data</td><td><span class="na">n/a</span></td><td class="num"><span class="na">Not available</span></td></tr></tbody></table></div>
   </details>
 </section>
-<div class="foot">Source: Google Keyword Planner, US, 12-month average. "No data" means Keyword Planner returned no volume for that term.</div>
+<div class="foot">Estimated spend = monthly searches &times; 3% CTR &times; midpoint top-of-page bid, summed per competitor. Medium = 80% of High, Low = 60% of High.<br>* <span class="mono">elysian insurance</span> bid estimated from avg of other Elysian qualified terms (midpoint $18.41).<br>Source: Google Keyword Planner, US, 12-month average. "No data" means Keyword Planner returned no volume for that term.</div>
 </main>
 <script>
 (function(){
