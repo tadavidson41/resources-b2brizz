@@ -481,6 +481,90 @@ details.jnotes{margin:0 0 8px}
  .tt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cd-row{grid-template-columns:88px 1fr 120px}
 }
+
+/* MOD-10 UX upgrades */
+.yaxis{min-width:64px}
+.chart-foot{color:var(--s2);font-size:12.5px;margin:10px auto 0;text-align:center;max-width:820px;line-height:1.45}
+.gap-note{display:flex;gap:10px;align-items:flex-start;max-width:900px;margin:18px auto 0;padding:12px 16px;border:1px solid #CAB8FF;border-left:4px solid #CAB8FF;border-radius:10px;background:#F8F5FF;font-size:13px;line-height:1.5;color:#141414;text-align:left}
+.gap-note b{font-weight:700}
+.gap-note.gap-sm{margin:0 0 16px;max-width:none}
+.info-wrap{position:relative;display:inline-block;vertical-align:1px;margin-left:6px;text-transform:none;letter-spacing:0}
+.info-i{width:18px;height:18px;min-width:18px;border-radius:50%;border:1px solid #CAB8FF;background:#fff;color:#141414;font:italic 700 11px/16px Georgia,serif;padding:0;cursor:pointer;text-align:center}
+.info-i:hover,.info-wrap.open .info-i{border-color:#141414;color:#141414}
+.info-pop{display:none;position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:min(360px,80vw);background:#141414;color:#fff;font-size:12px;font-weight:500;line-height:1.5;padding:10px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(13,6,43,.2);z-index:70;text-align:left;white-space:normal;text-transform:none;letter-spacing:0;font-style:normal}
+.info-wrap.open .info-pop,.info-wrap:hover .info-pop{display:block}
+h2 .info-wrap{vertical-align:middle}
+@media(max-width:700px){.info-pop{position:fixed;left:12px;right:12px;top:auto;bottom:12px;transform:none;width:auto;max-height:50vh;overflow:auto}}
+.ci-block{margin:34px 0 6px}
+.ci-head{font-size:clamp(22px,3vw,28px);font-weight:800;text-align:center;letter-spacing:-.3px;margin:0 0 8px;color:#141414}
+.ci-head:after{content:"";display:block;width:40px;height:3px;background:#CAB8FF;border-radius:2px;margin:8px auto 0}
+.ci-cards{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cmp{font-size:12px;font-weight:700;margin-top:6px;line-height:1.4;color:#525252}
+.ci-note{font-size:12.5px;color:#525252;text-align:center;margin:12px auto 0;max-width:860px}
+.di-kicker{font-size:13px;color:#525252;margin:0 auto 8px;text-align:center;max-width:860px}
+.di-headline{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2;text-align:center;margin:0 auto 12px;max-width:860px;color:#141414}
+.di-sub{font-size:14px;line-height:1.5;text-align:center;margin:0 auto 16px;max-width:860px;color:#141414}
+.di-sec-toggle{text-align:center}
+.di-toggle,.jv-toggle{display:inline-flex;border:1px solid #CAB8FF;border-radius:8px;background:#fff;padding:2px;margin:0 auto 18px}
+.di-btn,.jv-btn{border:0;background:transparent;padding:6px 14px;border-radius:6px;font:inherit;font-weight:700;font-size:13px;color:#525252;cursor:pointer}
+.di-btn.active,.jv-btn.active{background:#141414;color:#fff}
+.di-table th,.di-table td{padding:12px 14px}
+.di-flag{display:block;font-size:11px;color:#6b6b6b;font-weight:500;margin-top:2px}
+.di-note{font-size:12.5px;color:#525252;text-align:center;margin:12px auto 0;max-width:860px;line-height:1.45}
+.jv-bar{display:flex;justify-content:center;margin:4px 0 12px}
+.jv-toggle{margin:0}
+#customer-journeys.jv-heat #j-list,#customer-journeys.jv-heat #j-more{display:none!important}
+table.jh{width:auto;min-width:100%;border-collapse:separate;border-spacing:2px;background:#fff;border:0;overflow:visible}
+table.jh th,table.jh td{border-bottom:none;padding:0;background:transparent}
+table.jh th.jh-co,table.jh td.jh-co{text-align:left;padding:6px 10px;min-width:200px;position:sticky;left:0;background:#fff;z-index:1}
+table.jh thead th.jh-co{background:#FEC6B2}
+table.jh th.jh-m{font-size:10px;padding:6px 2px;text-align:center;min-width:34px;line-height:1.1;background:#FEC6B2}
+table.jh th.jh-m span{display:block;font-weight:600;color:#525252}
+.jh-name{font-weight:700;font-size:13px;white-space:nowrap}
+.jh-sub{font-size:11px;color:#6b6b6b;margin-top:2px;white-space:nowrap}
+td.jh-c{width:34px;height:30px;border-radius:5px;border:1px solid #EFEAF7;text-align:center;vertical-align:middle}
+td.jh-miss{background:repeating-linear-gradient(45deg,#f3f1f6 0 4px,#fbfafc 4px 8px)!important;border-color:#eee}
+td.jh-cr{box-shadow:inset 0 0 0 2px #141414}
+td.jh-won{outline:2px solid #00875A;outline-offset:-2px}
+.jh-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#141414}
+.jh-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-size:11.5px;color:#525252;margin:10px 0 6px}
+.jh-legend span{display:inline-flex;align-items:center;gap:6px}
+.jh-sw{display:inline-block;width:14px;height:14px;border-radius:3px;background:linear-gradient(90deg,rgba(255,163,209,.2),rgba(255,163,209,1))}
+.jh-crl{display:inline-block;width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 2px #141414}
+.jh-wonl{display:inline-block;width:14px;height:14px;border-radius:3px;outline:2px solid #00875A;outline-offset:-2px}
+.jh-missl{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #eee;background:repeating-linear-gradient(45deg,#f3f1f6 0 4px,#fbfafc 4px 8px)}
+.jh-tip{position:fixed;z-index:200;background:#141414;color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;pointer-events:none;max-width:280px}
+tr.flash{animation:flashrow 2.2s ease}
+@keyframes flashrow{0%,60%{background:#FFF0F6}100%{background:transparent}}
+tbody tr[data-target]{cursor:pointer}
+tbody tr[data-target]:hover{background:#FFF6FA}
+.jhint{display:inline-block;margin-left:6px;color:#6b6b6b;font-size:11px;font-weight:600;opacity:0}
+tbody tr[data-target]:hover .jhint{opacity:1}
+.nb-jump-note{font-size:12px;color:#6b6b6b;margin-left:4px}
+.gm-block{margin:6px 0 18px}
+.gm-block h3.subh{margin-bottom:8px}
+.gm-row{display:grid;grid-template-columns:minmax(160px,300px) 1fr 150px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.gm-name{font-weight:600;overflow-wrap:anywhere}
+.gm-track{display:block;height:16px;background:#F4F4F4;border-radius:999px;overflow:hidden}
+.gm-fill{display:block;height:100%;border-radius:999px}
+.gm-val{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:760px){.gm-row{grid-template-columns:1fr;gap:4px}.gm-val{text-align:left}.ci-cards{grid-template-columns:1fr}}
+.ttk-bottom{margin-top:56px;padding-top:8px;border-top:3px solid #CAB8FF}
+.ttk-bottom details.notes{margin-top:18px}
+.topnav .tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.topnav .tabs::-webkit-scrollbar{display:none}
+@media(min-width:981px){
+ .topnav .slim-inner{flex-wrap:wrap;height:auto;padding:6px 24px 8px;row-gap:4px;justify-content:center}
+ .topnav .tabs{width:100%;height:40px;justify-content:center}
+ .topnav .filters{width:100%;justify-content:center;flex-wrap:wrap}
+}
+@media(max-width:980px){
+ .topnav .tabs{justify-content:flex-start}
+}
+.jh-scroll{max-height:640px;overflow:auto}
+table.jh thead th{position:sticky;top:0;z-index:2}
+table.jh thead th.jh-co{z-index:3}
+@media(max-width:760px){table.jh th.jh-co,table.jh td.jh-co{min-width:140px;max-width:150px;padding:6px 6px}.jh-name,.jh-sub{white-space:normal;overflow-wrap:anywhere;font-size:12px}.jh-sub{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -492,9 +576,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="slim-inner">
 <div class="tabs">
 <a class="tab active" href="#overview">Overview</a>
-<a class="tab" href="#deals">Deals</a>
-<a class="tab" href="#campaigns">Campaigns</a>
-<a class="tab" href="#buyer-journey">Buyer journey</a>
+<a class="tab" href="#deal-insights">Deal insights</a>
+<a class="tab" href="#cohort">Influenced deals</a>
+<a class="tab" href="#deal-outcomes">Deal outcomes</a>
+<a class="tab" href="#campaign-breakdown">Campaign breakdown</a>
+<a class="tab" href="#perf-efficiency">Ad set performance</a>
+<a class="tab" href="#customer-journeys">Customer journeys</a>
+<a class="tab" href="#time-to-opp">Time to opp</a>
 <a class="tab" href="#job-titles">Job titles</a>
 </div>
 <div class="filters">
@@ -542,34 +630,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="cards">
 <div class="mcard"><div class="l">Ad spend</div><div class="v" id="k-spend"></div><div class="poprow" id="k-spend-d"></div><div class="n" id="k-spend-n"></div></div>
 <div class="mcard"><div class="l">Influenced deals</div><div class="v" id="k-deals"></div><div class="poprow" id="k-deals-d"></div><div class="n" id="k-deals-n"></div></div>
-<div class="mcard"><div class="l">Cost per opp created</div><div class="v" id="k-cpo"></div><div class="poprow" id="k-cpo-d"></div><div class="n">Spend ÷ opportunities created.</div></div>
-<div class="mcard mcard-em"><div class="l">Pipeline created</div><div class="v" id="k-created"></div><div class="poprow" id="k-created-d"></div><div class="n">All stages, by create date</div></div>
-<div class="mcard mcard-em"><div class="l">Influenced revenue</div><div class="v" id="k-rev"></div><div class="poprow" id="k-rev-d"></div><div class="n">Closed Won by close date (EUR)</div></div>
+<div class="mcard"><div class="l">Cost per opp created<span class="info-wrap"><button type="button" class="info-i" aria-expanded="false" aria-label="Cost per opp definition">i</button><span class="info-pop" role="tooltip">DPP spend divided by filtered opportunities created in the period. Each opportunity counts as a demo proxy, including deals with no amount.</span></span></div><div class="v" id="k-cpo"></div><div class="poprow" id="k-cpo-d"></div></div>
+<div class="mcard mcard-em"><div class="l">Pipeline created<span class="info-wrap"><button type="button" class="info-i" aria-expanded="false" aria-label="Pipeline definition">i</button><span class="info-pop" role="tooltip">Every filtered deal created in the period, any stage, valued in EUR.</span></span></div><div class="v" id="k-created"></div><div class="poprow" id="k-created-d"></div></div>
+<div class="mcard mcard-em"><div class="l">Influenced revenue<span class="info-wrap"><button type="button" class="info-i" aria-expanded="false" aria-label="Revenue definition">i</button><span class="info-pop" role="tooltip">Closed Won filtered deals, by close date. Stored in USD and shown in EUR.</span></span></div><div class="v" id="k-rev"></div><div class="poprow" id="k-rev-d"></div></div>
 </div>
 <p class="sech-note" id="pop-note"></p>
+<div class="gap-note" id="gap-note"><span><b>Deal data gap:</b> Fibbler has no Modash deals created after Oct 21, 2026 (checked Dec 22, 2026). Pipeline and deal counts for late October, November and December read €0 or low because no deals are recorded yet, not because the ads stopped working.</span></div>
+<div class="ci-block" id="company-insights">
+<h3 class="ci-head">Company insights<span class="info-wrap"><button type="button" class="info-i" aria-expanded="false" aria-label="Company insights detail">i</button><span class="info-pop" role="tooltip">Fibbler's account-level numbers for the selected time frame, all companies and all LinkedIn campaigns. Reached and engaged count paid ads only, each company once. Came into pipeline follows Modash's Fibbler workspace rule (at least 7 paid impressions in the 12 months before the deal was created). Does not change with the Influence or Deal type filters. YTD and MTD include all of December so far.</span></span></h3>
+<div class="cards ci-cards">
+<div class="mcard"><div class="l">Companies reached</div><div class="v" id="ci-reached"></div><div class="cmp" id="ci-reached-c"></div></div>
+<div class="mcard"><div class="l">Companies engaged</div><div class="v" id="ci-engaged"></div><div class="cmp" id="ci-engaged-c"></div></div>
+<div class="mcard"><div class="l">Came into pipeline</div><div class="v" id="ci-camein"></div><div class="cmp" id="ci-camein-c"></div></div>
+</div>
+<p class="ci-note" id="ci-note"></p>
+</div>
 <div id="month-charts">
 <h2>Pipeline created by create month</h2>
 <div class="box trend" id="pipe-chart"></div>
+<p class="chart-foot" id="pipe-foot"></p>
 <h2>Influenced revenue by close month</h2>
 <div class="box trend" id="rev-chart"></div>
+<p class="chart-foot" id="rev-foot"></p>
 </div>
-<details class="notes fold"><summary><h3>Things to Know</h3><span class="fold-peek">A deal meets a toggle (7+ paid impressions, 3+ paid clicks, or 3+ paid engagements) when its 6-month journey sum clears the bar.</span><span class="fold-ctl"></span></summary><ul><li><b>Toggle.</b> A deal meets a toggle (7+ paid impressions, 3+ paid clicks, or 3+ paid engagements) when its 6-month journey sum clears the bar; if that window is incomplete or missing, we use the higher of the journey floor and the Nov 5 snapshot total.</li><li><b>Campaign shares.</b> A deal can be credited to several campaigns, so campaign shares can add to more than 100%.</li><li><b>Journey months.</b> Monthly journey counts are calendar months through the create month, not a day-level 365-day or pre-create window. A missing month is not zero.</li><li><strong>Possible job titles.</strong> Estimated by weighting each campaign’s LinkedIn title impression shares by that company’s Fibbler campaign impressions. Title reports cover December 2024 through Nov 15, 2026, using only complete months before each opportunity’s create month. Company campaign totals are snapshot weights and may include later activity. Coverage is the share of company campaign impressions with matching title data. Rankings describe possible roles, with approximate and suppressed LinkedIn demographic counts. Influencer, content creator and exact Member titles are excluded. Rankings stay tied to the opportunity when the report’s period filter changes. LinkedIn job titles as of Dec 20, 2026. Deals are as of Dec 21, 2026.</li>
-<li><b>Influence.</b> A deal counts when paid LinkedIn activity before the deal reaches the selected threshold: 3+ paid clicks, 3+ paid engagements, or 7+ paid impressions. Every deal number on the page uses the same filters.</li>
-<li><b>Business type.</b> New business and Existing business are the deal type. A missing, blank, or "-" deal type counts as Existing business. A deal name containing "upsell" or "expansion" (any case) counts as Existing business even when the type says New business. A hyphen in a company name is not a missing type. All includes both types, and each deal is listed once.</li>
-<li><b>Create vs close.</b> Pipeline, the deal table, campaign-by-deal cards, and journeys use the create date. Influenced revenue uses the close date (Closed Won only). A deal created last year and won this year counts as revenue in the period it closed.</li>
-<li><b>Pipeline.</b> Pipeline created includes every filtered deal created in the period, any stage. Open pipeline is deals that are not Closed Won or Closed Lost.</li>
-<li><b>Cost per opp created.</b> Each filtered opportunity created in the period is counted as a demo proxy, including deals with no amount. That equivalence is an assumption, not a verified demo event. The figure is DPP spend for the three product promotion groups divided by that count. It is not paid causal attribution. n/a means no opportunities were created in the view.</li>
-<li id="fx-note"><b>Currency.</b> Ad spend is DPP spend in EUR for the three product promotion groups and is not converted. Deal amounts are stored in USD and shown in EUR.</li>
-<li><b>Time frames.</b> YTD is Jan 1 to Dec 20, 2026. L3M is Sep 1 to Nov 30, 2026. LFM is November 2026. MTD is Dec 1 to Dec 20, 2026. December covers 20 of 31 days. LinkedIn spend and job titles are as of Dec 20, 2026. Deals are as of Dec 21, 2026.</li>
-<li><b>Coverage.</b> LinkedIn spend and job titles are as of Dec 20, 2026. Deals are per Fibbler as of Dec 21, 2026: the current Modash list (724 deals under the workspace's 7 paid impressions / 12 month setting, not used as the dashboard rule) unioned with 61 earlier dashboard deals Fibbler no longer returns, 782 deals in total, for Fibbler Modash (cm3vweh7q008h8qqtv3e112i1) and LinkedIn ads account 510440948. Spend uses the three Direct Product Promotion groups only (group IDs 691266574, 1011122604, and 1109801364; 46 campaigns). Their rows sum to €121,612 for Jan 1 through Dec 20. Deal rows still include other campaigns. 341 deals have no campaign split (79 from the prior file plus 262 newly added deals).</li>
-<li><b>Ad type mix.</b> Spotlight ads are excluded. The account ran image and video ads in 2026.</li>
-</ul></details></section><section id="deals" class="block">
+</section><section id="deal-insights" class="block">
+<p class="eyebrow">Deal insights</p>
+<h2>Deal insights</h2>
+<p class="di-kicker" id="di-kicker"></p>
+<p class="di-headline" id="di-headline"></p>
+<p class="di-sub" id="di-sub"></p>
+<div class="di-sec-toggle"><div class="di-toggle" role="group" aria-label="Deal insights view"><button type="button" class="di-btn active" data-di="actual" aria-pressed="true">Actual</button><button type="button" class="di-btn" data-di="adjusted" aria-pressed="false">Adjusted for company size</button></div></div>
+<div class="tscroll"><table class="di-table" id="di-table"></table></div>
+<p class="di-note">Average won deal is shown in EUR, converted from Fibbler's USD at the same fixed rate as the rest of the page. Does not change with the Time, Influence or Deal type filters.</p>
+</section>
+<section class="block" id="cohort">
 <p class="eyebrow">Deals</p>
-<h2>Which deals did LinkedIn influence?</h2>
-<div class="subtabs" role="tablist"><button type="button" class="subtab active" role="tab" data-tab="cohort" aria-selected="true">Deal breakdown</button><button type="button" class="subtab" role="tab" data-tab="influenced-deals" aria-selected="false">Influenced deals</button><button type="button" class="subtab" role="tab" data-tab="deal-outcomes" aria-selected="false">Deal outcomes</button><button type="button" class="subtab" role="tab" data-tab="campaign-breakdown" aria-selected="false">Campaigns by deal</button></div><div class="subpanel" id="cohort" data-panel="cohort">
 <h2>Influenced deals<span class="count" id="nb-count">0</span></h2>
-<p class="sech">One row per influenced deal that matches the filters. Open and lost deals show by create date; Closed Won deals show by close date (Month is the close month for Closed Won). Default sort is stage, then amount. 15 rows per page (or Show all). Amounts are the stored USD figures, converted to EUR.</p>
-<div class="filters"><select id="fStage" aria-label="Stage"></select><button type="button" id="fReset">Reset</button><span class="showing" id="nb-showing"></span></div>
+<p class="sech">One row per influenced deal that matches the filters.<span class="info-wrap"><button type="button" class="info-i" aria-expanded="false" aria-label="Influenced deals table detail">i</button><span class="info-pop" role="tooltip">One row per influenced deal that matches the filters. Open and lost deals show by create date; Closed Won deals show by close date (Month is the close month for Closed Won). Default sort is stage, then amount. 15 rows per page (or Show all). Amounts are the stored USD figures, converted to EUR.</span></span></p>
+<div class="gap-note gap-sm"><span><b>Deal data gap:</b> Fibbler has no Modash deals created after Oct 21, 2026, so there are no deals to list for November or December.</span></div>
+<div class="filters"><select id="fMonth" aria-label="Month"><option value="">All months</option></select><select id="fStage" aria-label="Stage"></select><button type="button" id="fReset">Reset</button><span class="showing" id="nb-showing"></span></div>
 <div class="tscroll"><table id="nb"><thead><tr>
 <th class="sortable" data-k="name">Company<span class="arw">&#9650;&#9660;</span></th>
 <th class="sortable" data-k="lv">Level<span class="arw">&#9650;&#9660;</span></th>
@@ -582,26 +681,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <th class="sortable" data-k="dtc">Days to create<span class="arw">&#9650;&#9660;</span></th>
 </tr></thead><tbody id="nb-body"></tbody></table></div>
 <div class="pager"><button type="button" id="nb-prev">Previous</button><span class="pg-info" id="nb-info"></span><button type="button" id="nb-next">Next</button><label class="nb-all"><input type="checkbox" id="nb-all"> Show all</label></div>
-</div><div class="subpanel" id="influenced-deals" data-panel="influenced-deals" hidden>
-<h2>Influenced deals table<span class="count" id="id-count">0</span></h2>
-<p class="sech">One row per filtered deal. Logos use the company domain. A missing domain is left blank. Amounts are whole euros.</p>
-<div class="fit-scroll"><table class="fit" id="id-table"><thead><tr><th>Deal</th><th>Stage</th><th>Deal type</th><th>Amount</th><th>Created</th><th>Closed</th><th>Impr.</th><th>Clicks</th><th>Eng.</th></tr></thead><tbody id="id-body"></tbody></table></div>
-<div class="pager"><button type="button" id="id-prev">Previous</button><span class="pg-info" id="id-info"></span><button type="button" id="id-next">Next</button></div>
-</div><div class="subpanel" id="deal-outcomes" data-panel="deal-outcomes" hidden>
+</section>
+<section class="block" id="deal-outcomes">
+<p class="eyebrow">Deals</p>
 <h2>Deal outcomes<span class="count" id="oc-count">0</span></h2>
 <p class="sech">Click depth for closed deals in the period.</p>
 <div id="oc-view"></div>
-</div><div class="subpanel" id="campaign-breakdown" data-panel="campaign-breakdown" hidden>
+</section>
+<section class="block" id="campaign-breakdown">
+<p class="eyebrow">Campaigns</p>
 <h2>Campaign breakdown by deal<span class="count" id="cb-count">0</span></h2>
-<p class="sech">Each card is a filtered deal with its Fibbler campaign split (paid impressions, clicks and engagements by LinkedIn campaign). 15 per page.</p>
+<p class="sech">One card per filtered deal.<span class="info-wrap"><button type="button" class="info-i" aria-expanded="false" aria-label="Campaign breakdown detail">i</button><span class="info-pop" role="tooltip">Each card is a filtered deal with its Fibbler campaign split (paid impressions, clicks and engagements by LinkedIn campaign). 15 per page. A deal can be credited to several campaigns, so campaign shares can add to more than 100%.</span></span></p>
 <div class="camp-filters"><label><input type="checkbox" id="cb-lost"> Show Closed Lost</label><span class="showing" id="cb-showing"></span></div>
 <div id="cb-list"></div>
 <div class="pager"><button type="button" id="cb-prev">Previous</button><span class="pg-info" id="cb-info"></span><button type="button" id="cb-next">Next</button></div>
-</div></section><section id="campaigns" class="block">
-<p class="eyebrow">Campaigns</p>
-<h2>Which campaigns did the work?</h2>
-<div class="subtabs" role="tablist"><button type="button" class="subtab active" role="tab" data-tab="perf-efficiency" aria-selected="true">Ad set performance</button><button type="button" class="subtab" role="tab" data-tab="deal-campaigns" aria-selected="false">Campaign breakdown</button></div><div class="subpanel" id="perf-efficiency" data-panel="perf-efficiency"><h2>Ad set performance</h2>
+</section>
+<section class="block" id="perf-efficiency"><p class="eyebrow">Campaigns</p>
+<h2>Ad set performance</h2>
 <p class="sech" id="ef-sum"></p>
+<div class="gm-block"><h3 class="subh">Spend mix by campaign group</h3><div id="gm-bars"></div><p class="chart-foot">* Share of DPP spend in the three product promotion groups, by campaign group, in EUR.</p></div>
 <div class="adset-scroll"><table class="fit" id="pe-union"><thead><tr>
 <th>Ad set</th><th>Spend</th><th>Paid<br>impr.</th><th>Paid<br>clicks</th><th>Paid<br>engagements</th><th>Influenced<br>deals</th><th>Spend /<br>deal</th><th>Pipeline</th><th>Pipeline<br>share</th><th>Revenue</th><th>Revenue<br>share</th><th>Created<br>deals</th>
 </tr></thead><tbody id="pe-body"></tbody></table></div>
@@ -624,26 +722,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="cp-toolbar"><label><input type="checkbox" id="cp-all"> Show all campaigns</label><span class="showing" id="cp-showing"></span></div>
 <div id="cp-list"></div>
 <div class="pager"><button type="button" id="cp-prev">Previous</button><span class="pg-info" id="cp-info"></span><button type="button" id="cp-next">Next</button></div>
-</div></div><div class="subpanel" id="deal-campaigns" data-panel="deal-campaigns" hidden>
-<h2>Campaign breakdown by deal<span class="count" id="dc-count">0</span></h2>
-<p class="sech">Campaigns and groups that touched each filtered deal. A deal can appear under more than one campaign.</p>
-<div id="dc-list"></div>
-<div class="pager"><button type="button" id="dc-prev">Previous</button><span class="pg-info" id="dc-info"></span><button type="button" id="dc-next">Next</button></div>
-</div></section><section id="buyer-journey" class="block">
+</div></div>
+</section>
+<section class="block" id="customer-journeys">
 <p class="eyebrow">Buyer journey</p>
-<h2>How do buyers get to an opportunity?</h2>
-<div class="subtabs" role="tablist"><button type="button" class="subtab active" role="tab" data-tab="customer-journeys" aria-selected="true">Customer journeys</button><button type="button" class="subtab" role="tab" data-tab="time-to-opp" aria-selected="false">Time to opp</button></div><div class="subpanel" id="customer-journeys" data-panel="customer-journeys">
 <h2>Customer journeys<span class="count" id="j-count">0</span></h2>
 <details class="fold jnotes"><summary><span class="fold-peek">Each card is the 12 calendar months through the month the deal was created. Influence toggles use the last 6 of those months. n/a means that month was not reported, not that it was zero.</span><span class="fold-ctl"></span></summary>
 <p class="sech">Open and Closed Won deals that match the filters, sorted by amount. Each card is the 12 calendar months through the month the deal was created. Influence toggles use the last 6 of those months. A month shows paid impressions, clicks, and engagements when Fibbler reported them. n/a means that month was not reported, not that it was zero. The highlighted month is the whole create month, not only the days before creation. This is not a 365-day attribution window. A Closed Won close is marked only when that date is on or after creation and falls in these 12 months.</p>
 <p class="sech" id="j-cpm"></p>
 </details>
+<div class="jv-bar"><div class="jv-toggle" role="group" aria-label="Journey view"><button type="button" class="jv-btn active" data-jv="cards" aria-pressed="true">Cards</button><button type="button" class="jv-btn" data-jv="heat" aria-pressed="false">Heatmap</button></div></div>
+<div id="j-heat" hidden></div>
 <div id="j-list"></div>
 <button type="button" id="j-more" class="more-btn">Show next 10</button>
-</div><div class="subpanel" id="time-to-opp" data-panel="time-to-opp" hidden>
+</section>
+<section class="block" id="time-to-opp">
+<p class="eyebrow">Buyer journey</p>
 <h2>Time from first ad impression to opp</h2>
 <div id="tt-view"></div>
-</div></section><section id="job-titles" class="block">
+</section>
+<section id="job-titles" class="block">
 <p class="eyebrow">Job titles</p>
 
 <h2>Job title demographics<span class="count" id="jt-count">0</span></h2>
@@ -653,6 +751,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <th>Title</th><th>Impr.</th><th>Clicks</th><th>CTR</th><th>LP clicks</th><th>LP CTR</th><th>Video views</th><th>Est. spend</th>
 </tr></thead><tbody id="jt-body"></tbody></table></div>
 <div class="pager" id="jt-pager"><button type="button" id="jt-prev">Previous</button><span class="pg-info" id="jt-info"></span><button type="button" id="jt-next">Next</button><span class="showing" id="jt-showing"></span></div>
+</section>
+<section id="things-to-know" class="ttk-bottom">
+<p class="eyebrow">Notes</p>
+<details class="notes fold"><summary><h3>Things to Know</h3><span class="fold-peek">A deal meets a toggle (7+ paid impressions, 3+ paid clicks, or 3+ paid engagements) when its 6-month journey sum clears the bar.</span><span class="fold-ctl"></span></summary><ul><li><b>Toggle.</b> A deal meets a toggle (7+ paid impressions, 3+ paid clicks, or 3+ paid engagements) when its 6-month journey sum clears the bar; if that window is incomplete or missing, we use the higher of the journey floor and the Nov 5 snapshot total.</li><li><b>Campaign shares.</b> A deal can be credited to several campaigns, so campaign shares can add to more than 100%.</li><li><b>Journey months.</b> Monthly journey counts are calendar months through the create month, not a day-level 365-day or pre-create window. A missing month is not zero.</li><li><strong>Possible job titles.</strong> Estimated by weighting each campaign’s LinkedIn title impression shares by that company’s Fibbler campaign impressions. Title reports cover December 2024 through Nov 15, 2026, using only complete months before each opportunity’s create month. Company campaign totals are snapshot weights and may include later activity. Coverage is the share of company campaign impressions with matching title data. Rankings describe possible roles, with approximate and suppressed LinkedIn demographic counts. Influencer, content creator and exact Member titles are excluded. Rankings stay tied to the opportunity when the report’s period filter changes. LinkedIn job titles as of Dec 20, 2026. Deals are as of Dec 21, 2026.</li>
+<li><b>Influence.</b> A deal counts when paid LinkedIn activity before the deal reaches the selected threshold: 3+ paid clicks, 3+ paid engagements, or 7+ paid impressions. Every deal number on the page uses the same filters.</li>
+<li><b>Business type.</b> New business and Existing business are the deal type. A missing, blank, or "-" deal type counts as Existing business. A deal name containing "upsell" or "expansion" (any case) counts as Existing business even when the type says New business. A hyphen in a company name is not a missing type. All includes both types, and each deal is listed once.</li>
+<li><b>Create vs close.</b> Pipeline, the deal table, campaign-by-deal cards, and journeys use the create date. Influenced revenue uses the close date (Closed Won only). A deal created last year and won this year counts as revenue in the period it closed.</li>
+<li><b>Pipeline.</b> Pipeline created includes every filtered deal created in the period, any stage. Open pipeline is deals that are not Closed Won or Closed Lost.</li>
+<li><b>Cost per opp created.</b> Each filtered opportunity created in the period is counted as a demo proxy, including deals with no amount. That equivalence is an assumption, not a verified demo event. The figure is DPP spend for the three product promotion groups divided by that count. It is not paid causal attribution. n/a means no opportunities were created in the view.</li>
+<li id="fx-note"><b>Currency.</b> Ad spend is DPP spend in EUR for the three product promotion groups and is not converted. Deal amounts are stored in USD and shown in EUR.</li>
+<li><b>Time frames.</b> YTD is Jan 1 to Dec 20, 2026. L3M is Sep 1 to Nov 30, 2026. LFM is November 2026. MTD is Dec 1 to Dec 20, 2026. December covers 20 of 31 days. LinkedIn spend and job titles are as of Dec 20, 2026. Deals are as of Dec 21, 2026.</li>
+<li><b>Coverage.</b> LinkedIn spend and job titles are as of Dec 20, 2026. Deals are per Fibbler as of Dec 21, 2026: the current Modash list (724 deals under the workspace's 7 paid impressions / 12 month setting, not used as the dashboard rule) unioned with 61 earlier dashboard deals Fibbler no longer returns, 782 deals in total, for Fibbler Modash (cm3vweh7q008h8qqtv3e112i1) and LinkedIn ads account 510440948. Spend uses the three Direct Product Promotion groups only (group IDs 691266574, 1011122604, and 1109801364; 46 campaigns). Their rows sum to €121,612 for Jan 1 through Dec 20. Deal rows still include other campaigns. 341 deals have no campaign split (79 from the prior file plus 262 newly added deals).</li>
+<li><b>Ad type mix.</b> Spotlight ads are excluded. The account ran image and video ads in 2026.</li>
+</ul></details>
 </section>
 </div>
 <script>
@@ -905,17 +1017,11 @@ function renderExtras(F,FP,created,won,spend){
  const pipe=created.reduce((s,d)=>s+dealEur(d.amt),0);
  const rev=won.reduce((s,d)=>s+dealEur(d.amt),0);
  renderPops(spend, created.length, pipe, rev, FP.length);
- renderInfluenced(FP);
- renderDealCampaigns(FP);
  renderEfficiency(created, won);
  renderTime(created, won);
  renderOutcomes();
  renderGroupUnion(FP, created, won);
 }
-document.getElementById('id-prev').addEventListener('click',()=>{idPage--;render()});
-document.getElementById('id-next').addEventListener('click',()=>{idPage++;render()});
-document.getElementById('dc-prev').addEventListener('click',()=>{dcPage--;render()});
-document.getElementById('dc-next').addEventListener('click',()=>{dcPage++;render()});
 document.getElementById('ef-prev').addEventListener('click',()=>{efPage--;render()});
 document.getElementById('ef-next').addEventListener('click',()=>{efPage++;render()});
 
@@ -948,17 +1054,27 @@ function render(){
  renderNB(FP);renderCB(FP);renderJ(FP);renderCP(FP,spend);
  renderJT();
  renderExtras(F,FP,created,won,spend);
+ renderCompanyInsights();
+ renderDealInsights();
+ renderChartFeet();
+ renderGroupMix();
 }
 function renderNB(FP){
+ fillMonthFilter(FP);
  const st=document.getElementById('fStage').value;
- let R=FP.filter(d=>!st||d.stage===st);
+ let R=FP.filter(d=>!st||d.stage===st).filter(d=>!nbMonth||dMonth(d)===nbMonth);
  const k=nbSort.k,dir=nbSort.dir;
  R.sort((a,b)=>{let x,y;if(k==='stage'){x=so(a.stage);y=so(b.stage);if(x===y)return b.amt-a.amt}else if(k==='month'){x=dMonth(a);y=dMonth(b)}else if(k==='name'){x=a.name.toLowerCase();y=b.name.toLowerCase()}else if(k==='lv'){x=LVN[levelOf(a)];y=LVN[levelOf(b)]}else{x=a[k]??-1;y=b[k]??-1}
   return (x<y?-1:x>y?1:0)*dir});
  const all=document.getElementById('nb-all').checked,pages=Math.max(1,Math.ceil(R.length/15));nbPage=Math.min(nbPage,pages-1);
  const V=all?R:R.slice(nbPage*15,nbPage*15+15);
+ const showLv=S.lv==='all';
+ const lvTh=document.querySelector('#nb th[data-k="lv"]'); if(lvTh) lvTh.hidden=!showLv;
+ const J=new Set(journeySet().map(d=>keyOf(d.name,d.cr)));
  document.getElementById('nb-count').textContent=FP.length;
- document.getElementById('nb-body').innerHTML=V.length?V.map(d=>'<tr data-name="'+esc(d.name)+'" data-level="'+levelOf(d)+'" class="'+(isLost(d)?'lost-row':'')+'"><td class="co">'+esc(d.name)+renderDealRoles(d)+'</td><td><span class="pill lv">'+LVN[levelOf(d)]+'</span></td><td>'+ml(dMonth(d))+'</td><td><span class="pill '+stCls(d)+'">'+esc(d.stage)+'</span></td><td class="num">'+(d.amt?money(d.amt):'<span class="noamt">No amount</span>')+'</td><td class="num">'+n0(d.impr)+'</td><td class="num">'+n0(d.clk)+'</td><td class="num">'+n0(d.eng)+'</td><td class="num">'+(d.dtc??'')+'</td></tr>').join(''):'<tr><td colspan="9" class="empty">No deals match these filters in this period.</td></tr>';
+ document.getElementById('nb-body').innerHTML=V.length?V.map(d=>{
+  const key=keyOf(d.name,d.cr), x=IDT[key]||{}, jump=J.has(key);
+  return '<tr data-name="'+esc(d.name)+'" data-level="'+levelOf(d)+'"'+(jump?' data-target="'+esc(key)+'" tabindex="0" title="Jump to this buyer journey"':'')+' class="'+(isLost(d)?'lost-row':'')+'"><td class="co">'+logoHtml(x.dom)+esc(d.name)+(jump?'<span class="jhint">&rarr; journey</span>':'')+renderDealRoles(d)+'</td>'+(showLv?'<td><span class="pill lv">'+LVN[levelOf(d)]+'</span></td>':'')+'<td>'+monthPill(dMonth(d))+'</td><td><span class="pill '+stCls(d)+'">'+esc(d.stage)+'</span></td><td class="num">'+(d.amt?money(d.amt):'<span class="noamt">No amount</span>')+'</td><td class="num">'+n0(d.impr)+'</td><td class="num">'+n0(d.clk)+'</td><td class="num">'+n0(d.eng)+'</td><td class="num">'+(d.dtc??'')+'</td></tr>'}).join(''):'<tr><td colspan="9" class="empty">No deals match these filters in this period.</td></tr>';
  document.getElementById('nb-showing').textContent='Showing '+V.length+' of '+R.length;
  document.getElementById('nb-info').textContent=all?'All rows':'Page '+(nbPage+1)+' of '+pages;
  document.getElementById('nb-prev').disabled=all||nbPage===0;document.getElementById('nb-next').disabled=all||nbPage>=pages-1;
@@ -1029,7 +1145,7 @@ function journeyCard(d,cpm){
  const missNote=(!rows||!reported)?'<p class="jmiss">No monthly activity was reported in the 12 months through '+esc(ml(d.cr))+'. Those months are missing, not zero.</p>':'';
  const invalid=close.invalid?'<div class="jsub2">Stored close date <b>'+esc(d.cl)+'</b> is before the create date and is not marked.</div>':'';
  const closedOk=close.ok?' &middot; Closed <b>'+esc(close.date)+'</b>':'';
- return '<div class="jcard" data-name="'+esc(d.name)+'" data-level="'+levelOf(d)+'"><div class="jhead"><div class="jleft"><div class="jco">'+esc(d.name)+' '+(d.amt?'<span class="jamt">'+money(d.amt)+'</span>':'<span class="jnoamt">No amount</span>')+' <span class="pill '+stCls(d)+'">'+esc(d.stage)+'</span></div><div class="jsub">Created <b>'+d.cr+'</b>'+closedOk+' &middot; '+LVN[levelOf(d)]+'</div><div class="jsub2">12 calendar months through the create month. Not a 365-day window, and not limited to days before creation.</div>'+invalid+'</div><div class="jcost"><span class="jcost-l">Est. Spend</span><span class="jcost-v">'+eur(d.impr/1000*cpm)+'</span></div></div>'+missNote+'<div class="jscroll"><div class="jmonths" style="--mo:12">'+cols+'</div></div></div>';
+ return '<div class="jcard" data-key="'+esc(d.name+'\n'+d.cr)+'" data-name="'+esc(d.name)+'" data-level="'+levelOf(d)+'"><div class="jhead"><div class="jleft"><div class="jco">'+esc(d.name)+' '+(d.amt?'<span class="jamt">'+money(d.amt)+'</span>':'<span class="jnoamt">No amount</span>')+' <span class="pill '+stCls(d)+'">'+esc(d.stage)+'</span></div><div class="jsub">Created <b>'+d.cr+'</b>'+closedOk+' &middot; '+LVN[levelOf(d)]+'</div><div class="jsub2">12 calendar months through the create month. Not a 365-day window, and not limited to days before creation.</div>'+invalid+'</div><div class="jcost"><span class="jcost-l">Est. Spend</span><span class="jcost-v">'+eur(d.impr/1000*cpm)+'</span></div></div>'+missNote+'<div class="jscroll"><div class="jmonths" style="--mo:12">'+cols+'</div></div></div>';
 }
 function renderJ(FP){
  const cpm=ytdCPM();
@@ -1039,6 +1155,7 @@ function renderJ(FP){
  const V=R.slice(0, jShown);
  document.getElementById('j-count').textContent=R.length;
  document.getElementById('j-list').innerHTML=V.length?V.map(d=>journeyCard(d,cpm)).join(''):'<p class="empty">No open or Closed Won deals match these filters in this period.</p>';
+  renderHeat(R);
  document.querySelectorAll('#j-list .jscroll').forEach(sc=>{sc.scrollLeft=sc.scrollWidth});
  const more=document.getElementById('j-more');
  if(more){ more.hidden=jShown>=R.length; more.textContent='Show next 10'; }
@@ -1117,7 +1234,8 @@ document.querySelectorAll('#nb th.sortable').forEach(th=>{
  th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
 });
 const on=(id,ev,f)=>document.getElementById(id).addEventListener(ev,f);
-on('fStage','change',()=>{nbPage=0;render()});on('fReset','click',()=>{document.getElementById('fStage').value='';nbSort={k:'stage',dir:1};nbPage=0;render()});
+on('fMonth','change',()=>{nbMonth=document.getElementById('fMonth').value;nbPage=0;render()});
+on('fStage','change',()=>{nbPage=0;render()});on('fReset','click',()=>{nbMonth='';document.getElementById('fStage').value='';nbSort={k:'stage',dir:1};nbPage=0;render()});
 on('nb-all','change',render);on('nb-prev','click',()=>{nbPage--;render()});on('nb-next','click',()=>{nbPage++;render()});
 on('cb-lost','change',()=>{cbPage=0;render()});on('cb-prev','click',()=>{cbPage--;render()});on('cb-next','click',()=>{cbPage++;render()});
 const jMore=document.getElementById('j-more'); if(jMore) jMore.addEventListener('click',()=>{jShown+=10;render()});
@@ -1194,7 +1312,7 @@ function initShell(){
    el.scrollIntoView({behavior:'smooth',block:'start'});
   });
  });
- const NAV=['overview','deals','campaigns','buyer-journey','job-titles'];
+ const NAV=['overview','deal-insights','cohort','deal-outcomes','campaign-breakdown','perf-efficiency','customer-journeys','time-to-opp','job-titles'];
  function navH(){const n=document.querySelector('.topnav'); return n?n.getBoundingClientRect().height:0}
  function setNavH(){document.documentElement.style.setProperty('--navh', Math.ceil(navH())+'px')}
  let tick=false;
@@ -1210,6 +1328,151 @@ function initShell(){
  window.addEventListener('scroll',()=>{if(!tick){tick=true; requestAnimationFrame(spy)}},{passive:true});
  window.addEventListener('resize',spy);
  spy();
+}
+
+
+// ===== MOD-10 UX upgrades =====
+const MX={
+ companyInsights:{
+  ytd:{reached:{value:66321,line:"Jul to Dec 2026: down 52% vs Jan to Jun 2026"},engaged:{value:2610,line:"Jul to Dec 2026: down 48% vs Jan to Jun 2026"},cameIn:{value:387,line:"Jul to Dec 2026: down 76% vs Jan to Jun 2026"}},
+  l3m:{reached:{value:16553,line:"Down 33% vs Jun to Aug 2026"},engaged:{value:481,line:"Down 45% vs Jun to Aug 2026"},cameIn:{value:19,line:"Down 81% vs Jun to Aug 2026"}},
+  lfm:{reached:{value:6354,line:"Down 48% vs Oct 2026"},engaged:{value:192,line:"Down 38% vs Oct 2026"},cameIn:{value:0,line:"0 vs 1 in Oct 2026"}},
+  mtd:{reached:{value:3986,line:"Down 37% vs Nov 2026"},engaged:{value:52,line:"Down 73% vs Nov 2026"},cameIn:{value:0,line:"None in either period"}}
+ },
+ dealInsights:{
+  period:"December 2025 to November 2026, the last 12 full months",
+  engaged:{companies:2620,cameIn:82},onlyReached:{companies:71609,cameIn:423},ratio:5.3,sizeAdjusted:5.22,
+  actual:{deals:{metThreshold:427,onlyReached:90,noPaidAds:1253},winRatePercent:{metThreshold:31,onlyReached:35,noPaidAds:28},averageWonDeal:{metThreshold:6882,onlyReached:4721,noPaidAds:4943},averageDaysToWin:{metThreshold:48,onlyReached:41,noPaidAds:43}},
+  adjusted:{deals:{metThreshold:427,onlyReached:90,noPaidAds:1253},winRatePercent:{metThreshold:30,onlyReached:38,noPaidAds:29},averageWonDeal:{metThreshold:7514,onlyReached:4481,noPaidAds:4785},averageDaysToWin:{metThreshold:48,onlyReached:40,noPaidAds:46}}
+ }
+};
+function infoIcon(text,label){return '<span class="info-wrap"><button type="button" class="info-i" aria-expanded="false" aria-label="'+esc(label||'More detail')+'">i</button><span class="info-pop" role="tooltip">'+text+'</span></span>'}
+document.addEventListener('click',function(e){
+ if(e.target.closest('.info-pop')) return;
+ var b=e.target.closest('.info-i');
+ document.querySelectorAll('.info-wrap.open').forEach(function(w){ if(!b||w!==b.parentNode){ w.classList.remove('open'); var x=w.querySelector('.info-i'); if(x) x.setAttribute('aria-expanded','false'); } });
+ if(b){ e.preventDefault(); e.stopPropagation(); var w=b.parentNode, on=!w.classList.contains('open'); w.classList.toggle('open',on); b.setAttribute('aria-expanded',on?'true':'false'); }
+},true);
+function renderCompanyInsights(){
+ var b=MX.companyInsights[S.per]||{};
+ [['ci-reached','reached'],['ci-engaged','engaged'],['ci-camein','cameIn']].forEach(function(p){
+  var rec=b[p[1]]||{};
+  document.getElementById(p[0]).textContent=rec.value!=null?n0(rec.value):'n/a';
+  document.getElementById(p[0]+'-c').textContent=rec.line||'';
+ });
+ var note=document.getElementById('ci-note');
+ note.textContent=S.per==='mtd'?'Fibbler reports December as a whole month so far and compares it with all of November.':'';
+}
+var DI_MODE='actual';
+function renderDealInsights(){
+ var di=MX.dealInsights;
+ document.getElementById('di-kicker').textContent=di.period+'. Fibbler workspace rule: at least 7 paid impressions in the 12 months before the deal was created.';
+ var rt=(Math.round(di.ratio*10)/10).toFixed(1).replace(/\.0$/,'');
+ document.getElementById('di-headline').innerHTML='Companies that engaged with ads were <b>'+rt+'x</b> as likely to enter pipeline';
+ var e=di.engaged, o=di.onlyReached;
+ document.getElementById('di-sub').textContent=n0(e.companies)+' engaged companies, '+n0(e.cameIn)+' came into pipeline ('+Math.round(e.cameIn/e.companies*100)+'%). '+n0(o.companies)+' saw ads but did not engage, '+n0(o.cameIn)+' came in ('+(o.cameIn/o.companies*100).toFixed(1)+'%). Adjusted for company size: '+di.sizeAdjusted.toFixed(1)+'x. Correlation, not proof.';
+ var t=di[DI_MODE], cols=['metThreshold','onlyReached','noPaidAds'];
+ var h='<thead><tr><th></th><th>Met 7+ paid impressions</th><th>Saw ads, under 7 impressions</th><th>No paid ads</th></tr></thead><tbody>';
+ [['Deals','deals'],['Win rate','winRatePercent'],['Average won deal','averageWonDeal'],['Average days to win','averageDaysToWin']].forEach(function(r){
+  h+='<tr><td>'+r[0]+'</td>'+cols.map(function(c){var v=t[r[1]][c];var txt=r[1]==='winRatePercent'?Math.round(v)+'%':r[1]==='averageWonDeal'?money(v):n0(v);return '<td class="num">'+txt+'</td>'}).join('')+'</tr>';
+ });
+ document.getElementById('di-table').innerHTML=h+'</tbody>';
+}
+document.querySelectorAll('.di-btn').forEach(function(b){b.addEventListener('click',function(){DI_MODE=b.dataset.di;document.querySelectorAll('.di-btn').forEach(function(x){var on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on?'true':'false')});renderDealInsights();});});
+
+// Chart footnotes
+function renderChartFeet(){
+ var part=monthsIn().includes('2026-12')?' December is partial (20 of 31 days).':'';
+ var p=document.getElementById('pipe-foot'), r=document.getElementById('rev-foot');
+ if(p) p.textContent='* Bars: pipeline created from filtered deals, by create month, in EUR. The line is DPP spend for the three product promotion groups, on the same euro scale.'+part;
+ if(r) r.textContent='* Bars: Closed Won from filtered deals, by close month, in EUR. The line is DPP spend for the three product promotion groups, on the same euro scale.'+part;
+}
+
+// Month filter on the merged Influenced deals table
+var nbMonth='';
+function fillMonthFilter(FP){
+ var sel=document.getElementById('fMonth'); if(!sel) return;
+ var ms=[...new Set(FP.map(dMonth))].sort();
+ if(nbMonth&&!ms.includes(nbMonth)) nbMonth='';
+ sel.innerHTML='<option value="">All months</option>'+ms.map(m=>'<option value="'+m+'"'+(m===nbMonth?' selected':'')+'>'+ml(m)+'</option>').join('');
+}
+var MPAL=[['#FFE3F1','#141414'],['#EDE6FF','#141414'],['#FFE5DB','#141414'],['#E6F4EC','#141414']];
+function monthPill(m){var c=MPAL[((+m.slice(5,7)-1)%4+4)%4];return '<span class="pill mpill" style="background:'+c[0]+';color:'+c[1]+'">'+ml(m)+'</span>'}
+
+// Journey lookup and jump
+function journeySet(){const F=D.deals.filter(pass), FP=F.filter(inPer);return FP.filter(d=>!isLost(d)).sort((a,b)=>b.amt-a.amt)}
+function findJourneyEl(key){
+ var els=document.querySelectorAll('#j-list .jcard, #j-heat tr[data-key]');
+ for(const el of els){ if(el.dataset.key===key && el.offsetParent!==null) return el; }
+ return null;
+}
+function jumpToJourney(key){
+ var R=journeySet(), idx=R.findIndex(d=>keyOf(d.name,d.cr)===key);
+ if(idx<0) return;
+ if(idx>=jShown){ jShown=Math.ceil((idx+1)/10)*10; render(); }
+ requestAnimationFrame(function(){
+  var el=findJourneyEl(key);
+  if(!el && JVIEW==='heat') el=document.querySelector('#j-heat tr[data-key="'+CSS.escape(key)+'"]');
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash')},2300);
+ });
+}
+document.addEventListener('click',function(e){
+ if(e.target.closest('details,summary,a,button,input,select')) return;
+ var tr=e.target.closest('#nb-body tr[data-target]');
+ if(tr) jumpToJourney(tr.dataset.target);
+});
+document.addEventListener('keydown',function(e){
+ var tr=e.target.closest&&e.target.closest('#nb-body tr[data-target]');
+ if(tr&&(e.key==='Enter')) jumpToJourney(tr.dataset.target);
+});
+
+// Journey heatmap
+var JVIEW='cards';
+function renderHeat(R){
+ var root=document.getElementById('j-heat'); if(!root) return;
+ var sec=document.getElementById('customer-journeys'); if(sec) sec.classList.toggle('jv-heat',JVIEW==='heat');
+ document.querySelectorAll('.jv-btn[data-jv]').forEach(function(b){var on=b.dataset.jv===JVIEW;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false')});
+ if(JVIEW!=='heat'){root.innerHTML='';root.hidden=true;return}
+ root.hidden=false;
+ if(!R.length){root.innerHTML='<p class="empty">No open or Closed Won deals match these filters in this period.</p>';return}
+ var lo=null,hi=null,mx=1;
+ R.forEach(function(d){var rows=JMX.get(d.name+'\n'+d.cr)||[];rows.forEach(function(p){if(!lo||p[0]<lo)lo=p[0];if(!hi||p[0]>hi)hi=p[0];if(p[1]&&p[1][0]>mx)mx=p[1][0]})});
+ if(!lo){lo=R[0].cr.slice(0,7);hi=lo}
+ var cols=[], y=+lo.slice(0,4), m=+lo.slice(5,7);
+ while(true){var k=y+'-'+String(m).padStart(2,'0');cols.push(k);if(k>=hi)break;m++;if(m>12){m=1;y++}}
+ var h='<div class="tscroll jh-scroll"><table class="jh"><thead><tr><th class="jh-co">Company</th>'+cols.map(function(c){return '<th class="jh-m">'+ML[+c.slice(5,7)-1]+'<span>'+c.slice(2,4)+'</span></th>'}).join('')+'</tr></thead><tbody>';
+ R.forEach(function(d){
+  var rows=JMX.get(d.name+'\n'+d.cr)||[], map={}; rows.forEach(function(p){map[p[0]]=p[1]});
+  var inWin=new Set(rows.map(function(p){return p[0]}));
+  var cm=d.cr.slice(0,7), close=journeyClose(d), key=keyOf(d.name,d.cr);
+  var x=IDT[key]||{};
+  h+='<tr data-key="'+esc(key)+'"><td class="jh-co"><div class="jh-name">'+logoHtml(x.dom)+esc(d.name)+'</div><div class="jh-sub">'+(d.amt?money(d.amt):'No amount')+' &middot; '+esc(d.stage)+' &middot; created '+esc(d.cr)+'</div></td>';
+  cols.forEach(function(c){
+   if(!inWin.has(c)){h+='<td class="jh-c jh-miss" title="'+ml(c)+': outside this journey\'s 12 months"></td>';return}
+   var v=map[c], cr=c===cm, won=close.ok&&close.month===c&&!cr;
+   if(v==null){h+='<td class="jh-c jh-miss'+(cr?' jh-cr':'')+'" title="'+ml(c)+': not reported (n/a, not zero)'+(cr?', deal created '+d.cr:'')+'"></td>';return}
+   var a=v[0]>0?(0.15+0.85*Math.sqrt(v[0]/mx)):0;
+   var tip=ml(c)+': '+n0(v[0])+' impr, '+n0(v[1])+' clicks, '+n0(v[2])+' eng'+(cr?', deal created '+d.cr:'')+(close.ok&&close.month===c?', closed '+close.date:'');
+   h+='<td class="jh-c'+(cr?' jh-cr':'')+(won?' jh-won':'')+'" style="background:'+(a?'rgba(255,163,209,'+a.toFixed(3)+')':'#fff')+'" title="'+esc(tip)+'">'+(v[1]>0?'<span class="jh-dot"></span>':'')+'</td>';
+  });
+  h+='</tr>';
+ });
+ h+='</tbody></table></div><div class="jh-legend"><span><i class="jh-sw"></i>Paid impressions (darker = more)</span><span><i class="jh-dot"></i>Month with paid clicks</span><span><i class="jh-crl"></i>Deal created</span><span><i class="jh-wonl"></i>Closed Won</span><span><i class="jh-missl"></i>Not reported or outside the 12 months</span></div>';
+ root.innerHTML=h;
+ var sc=root.querySelector('.jh-scroll'); if(sc) sc.scrollLeft=sc.scrollWidth;
+}
+document.querySelectorAll('.jv-btn[data-jv]').forEach(function(b){b.addEventListener('click',function(){JVIEW=b.dataset.jv;render()})});
+
+// Campaign group spend mix
+function renderGroupMix(){
+ var A=camps(), G={};
+ Object.values(A).forEach(function(a){ if(!(a.s>0)) return; var g=G[a.g]||(G[a.g]={k:a.g,s:0,n:0}); g.s+=a.s; g.n++; });
+ var L=Object.values(G).sort(function(a,b){return b.s-a.s}), T=L.reduce(function(s,g){return s+g.s},0);
+ var el=document.getElementById('gm-bars'); if(!el) return;
+ var cols=['#FFA3D1','#CAB8FF','#FEC6B2','#FFA3D1','#CAB8FF'];
+ el.innerHTML=T?L.map(function(g,i){var p=g.s/T*100;return '<div class="gm-row"><span class="gm-name">'+esc(g.k)+'</span><span class="gm-track"><span class="gm-fill" style="width:'+p.toFixed(1)+'%;background:'+cols[i%5]+'"></span></span><span class="gm-val">'+eur(g.s)+' ('+Math.round(p)+'%)</span></div>'}).join(''):'<p class="empty">No spend in this period.</p>';
 }
 
 initShell();
