@@ -146,6 +146,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <header class="hd"><div class="wrap"><img class="logo" src="radar-logo.svg" alt="Radar"><div class="tt"><h1>LinkedIn Ads Campaign Performance</h1><div class="dm">Data through <b id="thru"></b>. Status as of <b id="asof"></b>. <b id="nlive"></b> live ad sets, plus paused or completed ad sets with delivery in the selected window.</div></div></div></header>
 <div class="nav" id="nav"><div class="wrap">
+<div class="nr"><span class="lab">Ad type</span><div class="seg" id="types" role="group" aria-label="Ad type"></div></div>
 <div class="nr"><span class="lab">Period</span><div class="seg" id="pills"></div><span class="rng" id="range"></span></div>
 <div class="nr"><span class="lab">Segment</span><div class="seg" id="segs"></div><span class="pages"><span class="plab">Radar dashboards</span><span class="nav-pages" role="group" aria-label="Radar dashboards"><a class="np" href="/audits/radar-fibbler-ytd/">Fibbler</a><span class="np active" aria-current="page">LinkedIn Ads</span><a class="np" href="/audits/radar-creative-dashboard/">Ad performance</a></span></span></div>
 </div></div>
@@ -223,12 +224,12 @@ function mk(mm,k,r,s){const m=mm[k];if(!m)return s;if(m.best===r)return `<span c
 const MC={spend:'#1F5BFF',impr:'#000257',clicks:'#3D7BD9',ctr:'#B05A1E',lp:'#1f7a35',cplp:'#8a1f5c'};
 const MLAB={spend:'Rolling Spend',impr:'Rolling Impressions',clicks:'Rolling Clicks',ctr:'Rolling CTR',lp:'Rolling LP clicks',cplp:'Rolling Cost/LP'};
 function chartRange(){const end=D.meta.through;let start;if(P==='l6m')start=D.periods.l6m.start;else if(P==='gam')start=D.periods.gam.start;else{const d=new Date(end+'T12:00:00');d.setDate(d.getDate()-59);start=d.toISOString().slice(0,10)}return [start,end]}
-function rollSeries(){const [a,b]=chartRange();const rows=D.daily[SG]||D.daily.all;const out=[];rows.forEach((r,i)=>{if(r[0]<a||r[0]>b)return;let s=0,im=0,c=0,l=0;for(let j=Math.max(0,i-6);j<=i;j++){s+=rows[j][1];im+=rows[j][2];c+=rows[j][3];l+=rows[j][4]}out.push({d:r[0],spend:s,impr:im,clicks:c,lp:l,ctr:im>0?c/im:null,cplp:l>0?s/l:null})});return out}
+function rollSeries(){const [a,b]=chartRange();const rows=typeof liTyped==='function'&&liTyped()?liTypeDaily():(D.daily[SG]||D.daily.all);const out=[];rows.forEach((r,i)=>{if(r[0]<a||r[0]>b)return;let s=0,im=0,c=0,l=0;for(let j=Math.max(0,i-6);j<=i;j++){s+=rows[j][1];im+=rows[j][2];c+=rows[j][3];l+=rows[j][4]}out.push({d:r[0],spend:s,impr:im,clicks:c,lp:l,ctr:im>0?c/im:null,cplp:l>0?s/l:null})});return out}
 const nice=v=>{if(!(v>0))return 1;const e=Math.pow(10,Math.floor(Math.log10(v)));const f=v/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e};
 function yfmt(k,v){if(k==='spend'||k==='cplp')return usd(v);if(k==='ctr')return (100*v).toFixed(2)+'%';return num(v)}
 const MOB=()=>window.innerWidth<640;
 function CDIM(h){return MOB()?{W:420,H:Math.round((h||240)*1.25),L:52,R:10,fs:13,nt:4}:{W:1000,H:h||240,L:62,R:14,fs:11,nt:9}}
-const segMarks=d=>(D.marks[d]||[]).filter(z=>leafIn(z.seg,SG));
+const segMarks=d=>((typeof liTyped==='function'&&liTyped()?liTypeMarks():D.marks)[d]||[]).filter(z=>leafIn(z.seg,SG));
 const gevOn=()=>SG==='gaming'&&Array.isArray(D.gev)&&D.gev.length>0;
 function gevIn(dd){if(!gevOn())return [];const idx={};dd.forEach((r,i)=>idx[r.d]=i);return D.gev.map((e,n)=>({e,n:n+1,i:idx[e.d]})).filter(z=>z.i!=null)}
 const MK_ALL=['spend','impr','clicks','ctr','lp','cplp'];
@@ -282,7 +283,7 @@ function dailyChart(){const dd=rollSeries();CHD.c=dd;const [a,b]=chartRange();co
  const chart=single?lineSvg(dd,sel[0],{marks:true,id:'c',gev:true}):idxSvg(dd,sel,{marks:true,id:'c',gev:true});
  const leg=sel.map(k=>`<span><i style="background:${TL(k)}"></i>${MLAB[k]}</span>`).join('');
  const note=single?'':'<span>Two or more metrics share one chart, each indexed to 100 at its first value in the window; hover for actual values.</span>';
- return `<div class="daily"><div class="ch"><div><h3>Daily performance</h3><div class="desc">${fmtD(a)} to ${fmtD(b)}. ${esc(SEGL[SG])}, 7-day rolling window. Last 6 months and Since Sep 2 extend the chart; the other periods show the last 60 days. Click one or more metric buttons to plot them together, or All for every metric.</div></div><div class="seg sm" role="group" aria-label="Chart metrics">${pl}</div></div><div class="chart">${chart}</div><div class="legend">${leg}<span><i style="background:#1f7a35"></i>Ad set first delivery</span><span><i style="background:#b8261b"></i>Ad set last delivery</span>${note}<span>Hover the chart for the day's value and what changed.</span></div>${gevLegend(dd)}</div>`}
+ return `<div class="daily"><div class="ch"><div><h3>Daily performance</h3><div class="desc">${fmtD(a)} to ${fmtD(b)}. ${esc(SEGL[SG])}${typeof liTyped==='function'&&liTyped()?esc(tyChip()):''}, 7-day rolling window. Last 6 months and Since Sep 2 extend the chart; the other periods show the last 60 days. Click one or more metric buttons to plot them together, or All for every metric.</div></div><div class="seg sm" role="group" aria-label="Chart metrics">${pl}</div></div><div class="chart">${chart}</div><div class="legend">${leg}<span><i style="background:#1f7a35"></i>Ad set first delivery</span><span><i style="background:#b8261b"></i>Ad set last delivery</span>${note}<span>Hover the chart for the day's value and what changed.</span></div>${gevLegend(dd)}</div>`}
 function twHint(){document.querySelectorAll('.tw').forEach(el=>{let h=el.previousElementSibling;if(!h||!h.classList.contains('swipe')){h=document.createElement('div');h.className='swipe';h.textContent='Swipe for more columns \u2192';el.parentNode.insertBefore(h,el)}h.classList.toggle('on',el.scrollWidth>el.clientWidth+4);const f=()=>el.classList.toggle('more',el.scrollWidth-el.clientWidth-el.scrollLeft>4);f();if(!el._h){el._h=1;el.addEventListener('scroll',f,{passive:true})}})}
 new MutationObserver(()=>twHint()).observe(document.querySelector('main'),{childList:true,subtree:true});
 let _mob=window.innerWidth<640;window.addEventListener('resize',()=>{const m=window.innerWidth<640;if(m!==_mob){_mob=m;render()}else twHint()});
@@ -313,13 +314,44 @@ function revealSections(keys,tableHtml,totalsFn,chip){if(SG!=='reveal')return ''
   return `<section class="block sub" id="sub-${s.k}"><div class="sh"><h2>${esc(s.l)}</h2><span class="sc">${esc(s.d)}${chip?chip():''}, ${esc(lc(D.periods[P].label))}</span></div>${kpiBlock(c,p,keys)}${tableHtml('sub-'+s.k)}</section>`})).join('')}
 
 const FOOT_COMMON='<li>LinkedIn Ads account 503449730 (Radar), USD, from the LinkedIn Marketing API. Data runs through ' + fmtD(D.meta.through) + ', the last complete day in LinkedIn\'s UTC reporting days. Status is as of ' + esc(D.meta.asof) + '.</li><li>In Campaign Manager terms, a campaign is a campaign group and an ad set is an API campaign.</li><li>Segments: Gaming = the two Reveal Gaming ad sets (Gaming Engagement, live since Sep 2, 2026, and Gaming Website Visits, live since Nov 19, 2026). Reveal = Core Reveal + Reveal events + Reveal Remarketing, shown as sub-group sections under the Reveal tab. Core Reveal = Reveal TAL (the TAL and Fingerprint Compete ad sets) + Reveal Video (the Video Views ad set). Reveal events = webinar, G2E, Spotlight and message ad sets. Reveal Remarketing = the Reveal Remarketing Engagement ad set. Other = earlier Engage, Optimize, vertical and playbook ad sets + Protect (Protect tier ad sets). Old links: ?seg=tal or ?seg=video open the Reveal tab and scroll to Core Reveal; ?seg=events and ?seg=rtg open Reveal and scroll to that sub-group; ?seg=protect or ?sub=protect open the Other tab.</li><li>LP clicks = landing page clicks. Cost/LP = spend / LP clicks, a dash when there are none. CTR = clicks / impressions, using all clicks LinkedIn counts on the ad. CPC = spend / clicks. CPM = spend per 1,000 impressions. Engagements = LinkedIn total engagements. Dwell = LinkedIn average dwell time, impression-weighted when rows are combined.</li>';
+// Ad type toggle: same labels, URL params and classification as the Ad performance page.
+const TYPES=[['all','All ads'],['tla','Thought Leader Ads'],['image','Image ads'],['other','Other']];
+const TYL=Object.fromEntries(TYPES);
+let TY='all';
+(function(){const q=new URLSearchParams(location.search);const t=q.get('type');if(TYPES.some(x=>x[0]===t))TY=t})();
+function liTyped(){return TY!=='all'}
+function saveTY(){try{const q=new URLSearchParams(location.search);if(TY==='all')q.delete('type');else q.set('type',TY);history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash)}catch(e){}}
+function setTY(k){TY=k;saveTY();render()}
+const tyChip=()=>TY==='all'?'':' · '+TYL[TY];
+function typePills(){const el=$('types');if(!el)return;el.innerHTML=TYPES.map(([k,l])=>`<button class="${k===TY?'on':''}" onclick="setTY('${k}')">${l}</button>`).join('')}
+// All ads keeps the original ad-set period pulls. Typed views use LinkedIn period pulls per ad.
+const LICACHE={};
+function liCV(k){if(!liTyped())return D.CV[k];const ck=k+'|'+TY;if(LICACHE[ck])return LICACHE[ck];
+ const acc={},out={};
+ Object.entries(D.AV[k]||{}).forEach(([a,v])=>{const A=D.ads[a];if(!A||A.ty!==TY||!D.sets[A.set])return;
+  const t=acc[A.set]||(acc[A.set]={s:0,i:0,c:0,l:0,e:0,dws:0,dwi:0});
+  t.s+=v[0];t.i+=v[1];t.c+=v[2];t.l+=v[3];t.e+=v[5]||0;if(v[4]!=null&&v[1]>0){t.dws+=v[4]*v[1];t.dwi+=v[1]}});
+ Object.entries(acc).forEach(([c,t])=>out[c]=[t.s,t.i,t.c,t.l,t.dwi>0?t.dws/t.dwi:null,t.e]);
+ return LICACHE[ck]=out}
+function liTypeDaily(){const ck='daily|'+SG+'|'+TY;if(LICACHE[ck])return LICACHE[ck];
+ const acc={};segSets().forEach(c=>{((D.TVD[c]||{})[TY]||[]).forEach(r=>{const t=acc[r[0]]||(acc[r[0]]=[0,0,0,0,0]);t[0]+=r[1];t[1]+=r[2];t[2]+=r[3];t[3]+=r[4];t[4]+=r[6]})});
+ return LICACHE[ck]=D.daily.all.map(r=>[r[0]].concat(acc[r[0]]||[0,0,0,0,0]))}
+function liTypeMarks(){const ck='marks|'+TY;if(LICACHE[ck])return LICACHE[ck];const out={};
+ const first=D.daily.all[6]?D.daily.all[6][0]:D.daily.all[0][0];
+ const end=new Date(D.meta.through+'T12:00:00Z');end.setUTCDate(end.getUTCDate()-1);const stop=end.toISOString().slice(0,10);
+ Object.keys(D.sets).forEach(c=>{const dl=((D.TVD[c]||{})[TY]||[]).filter(r=>r[2]>0).map(r=>r[0]).sort();if(!dl.length)return;
+  const S=D.sets[c];if(dl[0]>first)(out[dl[0]]=out[dl[0]]||[]).push({a:'launched',n:S.n,seg:S.seg});
+  const last=dl[dl.length-1];if(last<stop)(out[last]=out[last]||[]).push({a:'stopped',n:S.n,seg:S.seg})});
+ return LICACHE[ck]=out}
+const liHas=v=>!!v&&(v[0]>0||v[1]>0||v[2]>0||v[3]>0||v[5]>0);
+
 const OPEN=new Set();const SORT={k:'s',d:-1};
 function togG(g){OPEN.has(g)?OPEN.delete(g):OPEN.add(g);render()}
 const SORTS={};const sortOf=sc=>SORTS[sc]||(SORTS[sc]={k:'s',d:-1});
 function srt(sc,k){sorter(sortOf(sc),k);render()}
 function cells(t,mm,r){return `<td>${usd(t.s)}</td><td>${num(t.i)}</td><td>${num(t.c)}</td><td>${mm?mk(mm,'ctr',r,ctrS(t.c,t.i)):ctrS(t.c,t.i)}</td><td>${num(t.l)}</td><td>${mm?mk(mm,'cplp',r,cplS(t.s,t.l)):cplS(t.s,t.l)}</td><td>${cpcS(t.s,t.c)}</td><td>${cpmS(t.s,t.i)}</td><td>${num(t.e)}</td><td>${dwS(t.dw)}</td>`}
-function campTable(scope){scope=scope||'';const v=D.CV[P];const ids=segSets().filter(id=>D.sets[id].st==='Active'||(v[id]&&(v[id][1]>0||v[id][0]>0)));
- if(!ids.length)return '<div class="empty">No ad sets with delivery in this period.</div>';
+function campTable(scope){scope=scope||'';const v=liCV(P);const ids=segSets().filter(id=>liTyped()?liHas(v[id]):(D.sets[id].st==='Active'||(v[id]&&(v[id][1]>0||v[id][0]>0))));
+ if(!ids.length)return '<div class="empty">'+(liTyped()?'No '+esc(TYL[TY])+' delivery in this period.':'No ad sets with delivery in this period.')+'</div>';
  const byG={};ids.forEach(id=>{(byG[D.sets[id].g]=byG[D.sets[id].g]||[]).push(id)});
  const cmp=cmpBy(sortOf(scope));
  const rows=Object.entries(byG).map(([g,a])=>({g,a,t:sum(v,a)}));rows.sort((x,y)=>{const ax=x.a.some(i=>D.sets[i].st==='Active')?0:1,ay=y.a.some(i=>D.sets[i].st==='Active')?0:1;return ax-ay||cmp(x,y)});
@@ -327,20 +359,20 @@ function campTable(scope){scope=scope||'';const v=D.CV[P];const ids=segSets().fi
  const H=(k,l)=>`<th class="s" onclick="srt('${scope}','${k}')">${l}${arrow(sortOf(scope),k)}</th>`;
  const def=SG!=='all'||rows.length<=2;let body='';rows.forEach(r=>{const open=def!==OPEN.has(scope+SG+r.g);const G=D.groups[r.g]||{};const live=r.a.filter(id=>D.sets[id].st==='Active').length;
   const bud=r.a.reduce((s,id)=>s+(D.sets[id].budget||0),0);
-  body+=`<tr class="grp" onclick="togG('${scope+SG+r.g}')"><td class="nm"><span class="car${open?' o':''}"></span><span class="vlab">${esc(G.n)}</span><div class="vdesc">${r.a.length} ad set${r.a.length==1?'':'s'} in view</div></td><td>${live?`<span class="pill p-g">${live} live</span>`:'<span class="pill p-n">None live</span>'}</td><td>${bud?usd(bud):'-'}</td>${cells(r.t)}</tr>`;
+  body+=`<tr class="grp" onclick="togG('${scope+SG+r.g}')"><td class="nm"><span class="car${open?' o':''}"></span><span class="vlab">${esc(G.n)}</span><div class="vdesc">${r.a.length} ad set${r.a.length==1?'':'s'} in view</div></td><td>${live?`<span class="pill p-g">${live} live</span>`:'<span class="pill p-n">None live</span>'}</td><td>${liTyped()?'N/A':(bud?usd(bud):'-')}</td>${cells(r.t)}</tr>`;
   if(open){const kids=r.a.map(id=>({id,t:sum(v,[id])}));kids.sort(cmp);kids.forEach(k=>{const S=D.sets[k.id];const row=kidsAll.find(z=>z.id===k.id);
-   body+=`<tr class="kid"><td class="nm"><a class="vlab" style="color:inherit" target="_blank" rel="noopener" href="https://www.linkedin.com/campaignmanager/accounts/${D.meta.account}/campaigns/${k.id}/creatives">${esc((S.sn||S.n))}</a><div class="vdesc">${esc(S.obj)} · ${esc(S.fmt)}${S.st==='Active'&&S.bid>=1?' · bid '+usd(S.bid):''}</div></td><td>${stPill(S.st)}</td><td>${S.budget?usd(S.budget):'-'}</td>${cells(k.t,mm,row)}</tr>`})}});
+   body+=`<tr class="kid"><td class="nm"><a class="vlab" style="color:inherit" target="_blank" rel="noopener" href="https://www.linkedin.com/campaignmanager/accounts/${D.meta.account}/campaigns/${k.id}/creatives">${esc((S.sn||S.n))}</a><div class="vdesc">${esc(S.obj)} · ${esc(S.fmt)}${!liTyped()&&S.st==='Active'&&S.bid>=1?' · bid '+usd(S.bid):''}</div></td><td>${stPill(S.st)}</td><td>${liTyped()?'N/A':(S.budget?usd(S.budget):'-')}</td>${cells(k.t,mm,row)}</tr>`})}});
  body+=`<tr class="tot"><td>Total</td><td></td><td></td>${cells(T)}</tr>`;
  return `<div class="tw"><table><thead><tr><th>Campaign / ad set</th><th>Status now</th><th>Daily budget</th>${H('s','Spend')}${H('i','Impr.')}${H('c','Clicks')}${H('ctr','CTR')}${H('l','LP clicks')}${H('cplp','Cost/LP')}${H('cpc','CPC')}${H('cpm','CPM')}${H('e','Engagements')}${H('dw','Dwell')}</tr></thead><tbody>${body}</tbody></table></div>
- <div class="note">Click a campaign to open or close its ad sets, and click a column to sort. Green marks the best and red the worst Cost/LP and CTR among ad sets with 5% or more of the spend in view. Daily budget and bid are today's settings on live ad sets.</div>`}
-function render(){pills();const ids=segSets();const c=sum(D.CV[P],ids),p=sum(D.CV[P+'p'],ids);const per=D.periods[P];
- $('overview').innerHTML=`<div class="sh"><h2>Performance overview</h2><span class="sc">${esc(SEGL[SG])}, ${esc(lc(per.label))}</span></div>${kpiBlock(c,p,['spend','impr','lp','cplp','clicks','ctr','dwell','cpc'])}${dailyChart()}`;
- $('campaigns').innerHTML=`<div class="sh"><h2>Campaigns and ad sets</h2><span class="sc">${esc(SEGL[SG])}, ${esc(lc(per.label))}</span></div><div class="note" style="margin:0 0 10px">Live ad sets plus paused or completed ad sets with delivery in this period, grouped under their campaign.</div>${campTable()}`}
- $('subs').innerHTML=revealSections(['spend','impr','lp','cplp','clicks','ctr','dwell','cpc'],scope=>campTable(scope),k=>sum(D.CV[k],segSets()));
- canonSeg();scrollSub();
+ <div class="note">Click a campaign to open or close its ad sets, and click a column to sort. Green marks the best and red the worst Cost/LP and CTR among ad sets with 5% or more of the spend in view. ${liTyped()?'Daily budget and bid are set per ad set and cannot be split by ad type.':"Daily budget and bid are today's settings on live ad sets."}</div>`}
+function render(){pills();typePills();const ids=segSets();const c=sum(liCV(P),ids),p=sum(liCV(P+'p'),ids);const per=D.periods[P];
+ $('overview').innerHTML=`<div class="sh"><h2>Performance overview</h2><span class="sc">${esc(SEGL[SG])}${esc(tyChip())}, ${esc(lc(per.label))}</span></div>${kpiBlock(c,p,['spend','impr','lp','cplp','clicks','ctr','dwell','cpc'])}${liTyped()&&SG==='gaming'?'<div class="note" style="margin:-14px 0 14px">Gaming event flags cover the whole ad set.</div>':''}${dailyChart()}`;
+ $('campaigns').innerHTML=`<div class="sh"><h2>Campaigns and ad sets</h2><span class="sc">${esc(SEGL[SG])}${esc(tyChip())}, ${esc(lc(per.label))}</span></div><div class="note" style="margin:0 0 10px">${liTyped()?'Ad sets with '+esc(TYL[TY])+' activity in this period, grouped under their campaign.':'Live ad sets plus paused or completed ad sets with delivery in this period, grouped under their campaign.'}</div>${campTable()}`;
+ $('subs').innerHTML=revealSections(['spend','impr','lp','cplp','clicks','ctr','dwell','cpc'],scope=>campTable(scope),k=>sum(liCV(k),segSets()),tyChip);
+ canonSeg();scrollSub()}
 $('thru').textContent=fmtD(D.meta.through);$('asof').textContent=D.meta.asof;$('nlive').textContent=D.meta.live_sets;
 $('foot').innerHTML=FOOT_COMMON+`<li>Period totals come from LinkedIn period pulls (not summed days), so they match Campaign Manager for the same dates. Each period compares to the window of the same length directly before it (Month to date compares to the same days of the prior month; Since Sep 2 compares to the 94 days before Sep 2).</li>
-<li>Daily performance follows the segment filter, with a 7-day rolling window. Markers show the first and last delivery day of each ad set in view inside the chart range.</li>`;
+<li>Daily performance follows the segment filter, with a 7-day rolling window. Markers show the first and last delivery day of each ad set in view inside the chart range.</li><li>Ad type: Thought Leader Ads = posts written by a LinkedIn member, including video posts. Image ads = single image posts from the Radar company page. Other = video, document, message, conversation, Spotlight and event ads from the company page. Filtered totals use LinkedIn period pulls per ad; filtered charts use daily ad data. All ads keeps the original ad-set totals.</li>`;
 render();
 
 </script></body></html>
