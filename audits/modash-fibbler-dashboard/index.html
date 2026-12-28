@@ -583,6 +583,55 @@ table th:first-child,table td:first-child{text-align:left!important}
  #nb .deal-roles > summary{white-space:nowrap}
  #nb td:first-child{min-width:145px}
 }
+/* UI polish: KPI labels, chart alignment, journeys, navigation */
+#overview > .cards > .mcard .l{display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;line-height:18px;min-height:18px}
+#overview > .cards > .mcard .l .info-wrap{display:inline-flex;align-items:center;flex:none;margin-left:4px;vertical-align:middle}
+@media(min-width:981px){
+ #overview > .cards:not(.ci-cards) > .mcard{padding-left:12px;padding-right:12px}
+ #overview > .cards > .mcard .l{font-size:10.5px;letter-spacing:.02em}
+}
+
+#month-charts .dgrid{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#month-charts .drow,#month-charts .dplot{display:flex;gap:8px}
+#month-charts .drow{align-items:flex-end}
+#month-charts .yaxis,#month-charts .daxis-spacer{flex:0 0 64px;width:64px;min-width:64px}
+#month-charts .dcells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));flex:1 1 auto;min-width:0;align-items:end}
+#month-charts .dval,#month-charts .dlab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;min-width:0}
+
+@media(min-width:1200px){
+ #j-list .jscroll{overflow-x:hidden;max-width:100%}
+ #j-list .jmonths{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;min-width:0;width:100%}
+ #j-list .mc{padding:12px 5px}
+ #j-list .mc-hl{padding:11px 4px}
+ #j-list .mc-r{gap:2px;font-size:11px}
+ #j-list .mc-r b{font-size:11.5px}
+ #j-list .node{width:100%;max-width:84px;height:auto;aspect-ratio:1;box-sizing:border-box}
+ #j-list .node-m,#j-list .node-y{font-size:13px}
+ #j-list .node-r{font-size:11px}
+ #j-list .jcol:not(:last-child) .node-wrap:after{top:50%;width:calc(100% + 5px)}
+ #j-list .jmonths{padding-bottom:100px}
+ #j-list .jcol:not(:last-child) .node-wrap:after{top:42px}
+ #j-list .node{height:84px}
+ #j-list .callout{position:absolute;top:94px;left:50%;right:auto;transform:translateX(-50%);width:180px;max-width:none;box-sizing:border-box;padding:6px 8px;font-size:11.5px;line-height:1.3;overflow-wrap:normal}
+ #j-list .jcol:first-child .callout{left:0;right:auto;transform:none}
+ #j-list .jcol:last-child .callout{left:auto;right:0;transform:none}
+}
+@media(max-width:1199px){
+ #j-list .jscroll{overflow-x:auto}
+}
+
+section.block{scroll-margin-top:calc(var(--navh, 52px) + 16px)}
+
+@media(max-width:720px){
+ .topnav{margin-bottom:10px;padding:0}
+ .topnav .slim-inner{display:flex;flex-direction:column;align-items:stretch;gap:3px;height:auto;padding:0 10px 6px}
+ .topnav .tabs{width:100%;height:34px;justify-content:space-between;gap:0}
+ .topnav a.tab{padding:0 4px;font-size:12px}
+ .topnav .filters{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;justify-items:start;gap:3px 6px;width:100%;margin:0}
+ .topnav .flab{font-size:9.5px;letter-spacing:.03em;line-height:1;white-space:nowrap}
+ .topnav .seg{display:inline-flex;width:fit-content;max-width:100%;flex-wrap:nowrap;padding:1px}
+ .topnav .seg button{padding:3px 8px;font-size:12px;line-height:16px}
+}
 </style>
 </head>
 <body>
@@ -826,7 +875,7 @@ function dualChart(el,rows,barColor,barLabel){
  const tickVals=scale>0?[0,1,2,3,4].map(i=>scale*i/4):[0];
  const lines=tickVals.map(tv=>'<div class="yline" style="bottom:'+(scale?tv/scale*100:0)+'%"></div>').join('');
  const tickLabs=tickVals.map(tv=>'<div class="ytick" style="bottom:'+(scale?tv/scale*100:0)+'%">'+eur(tv)+'</div>').join('');
- el.innerHTML='<div class="vlegend"><span><i class="lgbar" style="background:'+barColor+'"></i>'+esc(barLabel)+'</span><span><i class="lgline"></i>DPP spend</span></div><div class="dgrid" style="grid-template-columns:repeat('+n+',minmax(52px,1fr))">'+vals+'<div class="dplot" role="img" aria-label="'+esc(barLabel)+' and DPP spend by month, euros 0 to '+esc(eur(scale))+'"><div class="yaxis">'+tickLabs+'</div><div class="dstage">'+lines+'<div class="dtracks">'+tracks+'</div><svg class="vline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="#141414" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div>'+labs+'</div>';
+ el.innerHTML='<div class="vlegend"><span><i class="lgbar" style="background:'+barColor+'"></i>'+esc(barLabel)+'</span><span><i class="lgline"></i>DPP spend</span></div><div class="dgrid" style="--n:'+n+';min-width:'+Math.max(560,72+n*52)+'px"><div class="drow"><div class="daxis-spacer" aria-hidden="true"></div><div class="dcells">'+vals+'</div></div><div class="dplot" role="img" aria-label="'+esc(barLabel)+' and DPP spend by month, euros 0 to '+esc(eur(scale))+'"><div class="yaxis">'+tickLabs+'</div><div class="dstage">'+lines+'<div class="dtracks">'+tracks+'</div><svg class="vline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="#141414" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div><div class="drow"><div class="daxis-spacer" aria-hidden="true"></div><div class="dcells">'+labs+'</div></div></div>';
 }
 let nbSort={k:'stage',dir:1},nbPage=0,cbPage=0,jPage=0,jShown=10,cpPage=0,asPage=0;
 function syncControls(){
@@ -1296,30 +1345,50 @@ function initShell(){
    card.querySelectorAll('.subpanel').forEach(p=>{p.hidden=p.dataset.panel!==btn.dataset.tab});
   });
  });
- document.querySelectorAll('.topnav a.tab').forEach(a=>{
-  a.addEventListener('click',ev=>{
-   const id=(a.getAttribute('href')||'').slice(1);
-   const el=document.getElementById(id);
-   if(!el) return;
-   ev.preventDefault();
-   el.scrollIntoView({behavior:'smooth',block:'start'});
-  });
- });
  const NAV=['overview','deals','campaigns','buyer-journey','job-titles'];
  function navH(){const n=document.querySelector('.topnav'); return n?n.getBoundingClientRect().height:0}
- function setNavH(){document.documentElement.style.setProperty('--navh', Math.ceil(navH())+'px')}
- let tick=false;
- function spy(){
-  tick=false; setNavH();
-  const h=navH()+24; let act=NAV[0];
-  NAV.forEach(id=>{const el=document.getElementById(id); if(el && el.getBoundingClientRect().top<=h) act=id});
-  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) act=NAV[NAV.length-1];
+ function setNavH(){
+  const offset=Math.ceil(navH())+16;
+  document.documentElement.style.setProperty('--navh',Math.ceil(navH())+'px');
+  NAV.forEach(id=>{const el=document.getElementById(id);if(el)el.style.scrollMarginTop=offset+'px'});
+  return offset;
+ }
+ let tick=false,navLock=null;
+ function setActive(act){
   document.querySelectorAll('.topnav a.tab').forEach(a=>{const on=a.getAttribute('href')==='#'+act; a.classList.toggle('active',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current')});
   const at=document.querySelector('.topnav a.tab.active'), tb=document.querySelector('.topnav .tabs');
   if(at&&tb&&tb.scrollWidth>tb.clientWidth){const l=at.offsetLeft-(tb.offsetLeft||0); if(l<tb.scrollLeft||l+at.offsetWidth>tb.scrollLeft+tb.clientWidth) tb.scrollLeft=Math.max(0,l-16)}
  }
- window.addEventListener('scroll',()=>{if(!tick){tick=true; requestAnimationFrame(spy)}},{passive:true});
+ function spy(){
+  tick=false; setNavH();
+  if(navLock){setActive(navLock);return}
+  const h=navH()+24; let act=NAV[0];
+  NAV.forEach(id=>{const el=document.getElementById(id); if(el && el.getBoundingClientRect().top<=h) act=id});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) act=NAV[NAV.length-1];
+  setActive(act);
+ }
+ document.querySelectorAll('.topnav a.tab').forEach(a=>{
+  a.addEventListener('click',ev=>{
+   if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+   const id=(a.getAttribute('href')||'').slice(1);
+   const el=document.getElementById(id);
+   if(!el)return;
+   ev.preventDefault();
+   navLock=id;
+   setActive(id);
+   const offset=setNavH();
+   const top=id==='overview'?0:Math.max(0,window.scrollY+el.getBoundingClientRect().top-offset);
+   window.scrollTo({top:top,behavior:'smooth'});
+  });
+ });
+ function releaseNav(){navLock=null}
+ window.addEventListener('wheel',releaseNav,{passive:true});
+ window.addEventListener('touchstart',ev=>{if(!ev.target.closest('.topnav'))releaseNav()},{passive:true});
+ window.addEventListener('keydown',ev=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Tab'].includes(ev.key))releaseNav()});
+ window.addEventListener('pointerdown',ev=>{if(!ev.target.closest('.topnav'))releaseNav()},{passive:true});
+ window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});
  window.addEventListener('resize',spy);
+ if(window.ResizeObserver)new ResizeObserver(()=>setNavH()).observe(document.querySelector('.topnav'));
  spy();
 }
 
